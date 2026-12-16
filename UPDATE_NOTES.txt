@@ -1,0 +1,46 @@
+UPDATED BUILD - DECEMBER 2026
+
+CHANGES
+- Settlement Portal: added Stop Sending and Resume Sending controls to the
+  multi-group Telegram delivery queue. The current in-flight Telegram request
+  completes; no later file/page starts until resumed.
+- Wallet Reopen Monitor: every explicit Excel send includes all qualifying
+  below-threshold wallets, even if already notified in an earlier upload.
+  Notification history remains available for follow-up tracking.
+- Wallet Reopen Monitor: added section 5 for wallet-aware manual Telegram
+  sending. Wallet IDs are grouped by prefix and sent as separate messages to
+  their mapped Telegram groups.
+- Updated related labels and module instructions.
+
+VALIDATION
+- All Python source files passed syntax compilation.
+- Updated Settlement Portal and Wallet Reopen inline JavaScript passed Node
+  syntax checks.
+
+KNOWN SCOPE LIMITATION
+- The supplied ZIP does not contain a Passdown Records module, page, database
+  table, or passdown-related source code. That section cannot be redesigned
+  safely from this package. The correct source project/module is required.
+
+
+DELIVERY REPORT / INVALID SETTLEMENT ROW UPDATE
+- Wallet Reopen keeps invalid Excel rows with routable shop/group + account details and sends them as clearly labelled Telegram review messages. Rows that cannot be routed or have no mapping are listed as skipped with reasons. Invalid rows are not added to balance follow-up tracking.
+- Settlement Request retains invalid rows from the uploaded sheet in the browser session, sends routable invalid rows to their mapped Telegram shop as clearly labelled review-only messages, and includes sent/failed/skipped row-level details in the final delivery report.
+- Valid settlement rows continue to be delivered as Telegram photo previews.
+
+FINAL DELIVERY REPORT UPDATES
+- Settlement Request keeps the website delivery summary, Telegram page-level results, invalid-row review results, and Stop/Resume controls.
+- Wallet Reopen now saves each send operation in persistent website report history. Open “Wallet Sending Reports & History” to view a previous report, including account status, Telegram group, Chat ID, message ID, failure reason, invalid rows, and totals.
+- Wallet Reopen includes skipped accounts in the per-account report when their balance is above the threshold or they are not eligible for an alert.
+- Unknown Cash In retains editable message templates and its account/group delivery report; the message editor now has explicit dark-mode and light-mode colors to prevent white text-box/shadow contrast issues.
+
+VALIDATION
+- Python source files passed syntax compilation.
+- Wallet Reopen, Unknown Cash In, and Settlement Request browser scripts passed JavaScript syntax checks.
+- Live Telegram delivery was not tested; actual delivery results depend on valid bot credentials, group mappings, and Telegram permissions.
+
+Updates applied from the December 2026 change request:
+- Wallet Reopen Monitor treats blank or malformed balances as 0, keeping identifiable wallets eligible for normal Telegram group notifications.
+- Wallet Sending Reports & History supports permanent deletion of individual report records.
+- Telegram Message & Follow-up Tracker supports permanent deletion of individual entries and clearing all tracker entries.
+- Settlement Request batch delivery excludes invalid Excel rows from Telegram sending and the final delivery report; valid account/group results remain in the report.

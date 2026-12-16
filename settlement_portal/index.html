@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settlement Request Portal</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzM5NzhlNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE4YTZhNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTE0IDE4aDhsNyAyMyA3LTIzaDdsNyAyMyA3LTIzaDhMNTMgNDhoLThsLTctMjEtNyAyMWgtOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+">
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--card:#111c30;--tx:#e8eef8;--mut:#91a1ba;--bd:#263650;--ac:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;width:100%;max-width:1440px;padding:30px clamp(16px,3vw,42px) 56px;background:radial-gradient(ellipse at 8% 0%,rgba(44,91,160,.18),transparent 36%),var(--bg);color:var(--tx);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:clamp(23px,3vw,30px);font-weight:750;margin:1px 0 3px;color:#f5f8ff}
+h2{font-size:21px;margin:3px 0 0}
+.mut{color:var(--mut);font-size:13px}
+.card{background:linear-gradient(155deg,#121f34,#101a2b);border:1px solid var(--bd);border-radius:15px;padding:20px;margin:14px 0;box-shadow:0 12px 32px #00000018}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+label{display:block;font-size:11px;font-weight:700;color:#a7b7ce;margin-bottom:7px}
+input,textarea{background:#0b1526;color:#e8eef8;border:1px solid #2b3e5a;border-radius:9px;padding:11px 12px;min-height:42px;outline:none;font:inherit;width:100%}
+input:focus,textarea:focus{border-color:#5794ff}
+input[type=file]{padding:8px}
+input[type=file]::file-selector-button{border:0;border-radius:6px;padding:7px 10px;margin-right:10px;background:#1e3555;color:#c9dcfb;cursor:pointer}
+textarea{resize:vertical;min-height:90px}
+button{background:linear-gradient(180deg,#5b99ff,#3978e6);color:#fff;border:1px solid #6aa4ff55;border-radius:9px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+button.alt{background:#14243b;color:#a9caff;border:1px solid #34547e}
+button:disabled{opacity:.55;cursor:not-allowed}
+.topbar{display:flex;align-items:center;gap:15px;padding:4px 0 25px;border-bottom:1px solid #ffffff20;margin-bottom:24px}
+.brand-mark,.login-logo{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#3678e8,#244b91);font-weight:800;color:white}
+.brand-copy{min-width:0}
+.eyebrow{font-size:10px;letter-spacing:1.45px;font-weight:800;color:#79aaff;margin-bottom:5px}
+.topbar-status{margin-left:auto;display:flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid var(--bd);border-radius:999px;background:#101b2d;color:#c2d0e4;font-size:12px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#42d69a}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.metric-card{min-height:116px;padding:18px 20px;border:1px solid var(--bd);border-radius:15px;background:linear-gradient(145deg,#14223a,#101a2c)}
+.metric-accent{background:linear-gradient(145deg,#15345b,#122541);border-color:#315b8e}
+.metric-label{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#91a6c5}
+.metric-value{font-size:27px;font-weight:750;margin:7px 0 1px;color:#f3f7ff;font-variant-numeric:tabular-nums}
+.metric-note{font-size:11px;color:#8194b1}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-heading b{font-size:16px}
+.delivery-card{padding:17px 20px}
+.delivery-card p{margin:0;color:#9bacc5;font-size:13px}
+.channel-tag{font-size:9px;letter-spacing:1px;font-weight:800;padding:6px 9px;border-radius:7px;background:#172f50;color:#8db8ff}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+.btns button{font-size:10px;padding:6px 8px}
+.results-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 2px 10px}
+.tw{overflow-x:auto;border:1px solid #2b3e59;border-radius:9px;background:#0d1727}
+table{border-collapse:collapse;width:100%;font-size:11px}
+th{background:#1b3150;color:#cfe0fa;padding:7px 8px;border:1px solid #2b4262;text-align:left;font-size:9px}
+td{padding:6px 8px;border:1px solid #243750;color:#cbd6e6}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.t td{font-weight:800;color:#edf5ff;background:#152944}
+tr.t td.n{background:#FFD43B;color:#10213b;font-size:14px;font-weight:900}
+.h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.h b{font-size:13px;color:#edf4ff}
+.line-list{display:grid;gap:5px;padding:8px 10px;border:1px solid #2b3e59;border-radius:9px;background:#0d1727}
+.line-item{display:flex;justify-content:space-between;gap:12px;padding:5px 2px;border-bottom:1px solid #243750;font-size:11px;color:#cbd6e6}
+.line-item .line-account{overflow-wrap:anywhere}
+.line-item .line-amount{white-space:nowrap;font-weight:700;color:#eaf2ff}
+.line-total{display:flex;justify-content:space-between;padding:8px 2px 2px;margin-top:2px;border-top:1px solid #416187;font-size:11px;font-weight:800}
+.line-total span:last-child{background:#FFD43B;color:#10213b;padding:3px 8px;border-radius:5px;font-size:14px}
+.view-switch{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.view-switch button{font-size:11px;padding:7px 11px}
+.view-switch button.active{background:#3978e6;color:#fff}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#030814eF;backdrop-filter:blur(7px);z-index:1000;padding:12px;overflow:auto}
+.modal{background:#111e32;border:1px solid #344967;border-radius:16px;width:min(96vw,1400px);margin:2vh auto;padding:20px;box-shadow:0 24px 80px #0009;overflow:auto}
+.preview-scroll{overflow:auto;max-height:72vh;background:#091321;border:1px solid #314560;border-radius:9px;padding:12px}
+.modal img{display:block;width:auto;max-width:none;max-height:none;height:auto;margin:0 auto;border-radius:5px}
+.zoom-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.zoom-controls button{min-width:75px}
+#zoomLevel{min-width:55px;text-align:center;color:#cfe0fa;font-weight:800}
+.status{font-size:12px;margin-top:6px;color:#9aacc5}
+.status.ok{color:#4fd39a}
+.status.bad{color:#ff8585}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:#e7f0ff;color:#10213c;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:.2s;pointer-events:none;z-index:2000}
+#loginScreen{min-height:88vh;display:grid;place-items:center}
+.login-card{width:min(440px,100%);padding:30px;background:linear-gradient(155deg,#14243b,#101a2b);border:1px solid #304664;border-radius:20px;box-shadow:0 24px 80px #0006}
+.login-logo{width:54px;height:54px;font-size:18px;margin-bottom:22px}
+.login-card h1{font-size:25px}
+.login-card p{color:#9bacc5;margin:5px 0 24px}
+.login-card .field{margin:15px 0}
+.login-card button{width:100%;margin-top:10px}
+.login-error{min-height:20px;color:#ff8585;font-size:12px;margin-top:10px}
+.login-home-link{display:block;text-align:center;margin-top:18px;color:#9fc2ff;text-decoration:none;font-size:13px;font-weight:700}
+.login-home-link:hover{text-decoration:underline;color:#fff}
+.app-hidden{display:none!important}
+@media(max-width:720px){
+ body{padding:18px 12px 40px}
+ .topbar{align-items:flex-start;flex-wrap:wrap}
+ .topbar-status{margin-left:0}
+ .metrics{grid-template-columns:1fr;gap:9px}
+ .metric-card{min-height:90px;padding:14px 16px}
+ .metric-value{font-size:23px}
+ .card{padding:15px}
+ .results-heading{align-items:flex-start;flex-direction:column}
+ .btns{width:100%}
+ .btns button{flex:1 1 42%}
+ .section-heading{align-items:flex-start}
+ .modal{padding:13px}
+ .zoom-controls{gap:6px}
+}
+</style>
+<style>
+/* Shared Wallet Management navigation + theme layer */
+#wms-global-nav{position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;margin:0 0 18px;background:linear-gradient(100deg,#18264a,#3d4db5 58%,#1b9aa9);color:#fff;box-shadow:0 8px 28px #14264a2b;font:600 13px/1.3 Inter,system-ui,sans-serif}
+#wms-global-nav .wms-brand{font-weight:850;letter-spacing:.2px;white-space:nowrap}#wms-global-nav .wms-links{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#wms-global-nav a{color:#fff;text-decoration:none;padding:8px 11px;border-radius:9px;background:#ffffff15}#wms-global-nav a:hover,#wms-global-nav a[aria-current=page]{background:#ffffff30}#wms-global-nav button{border:1px solid #ffffff55;background:#ffffff18;color:#fff;padding:8px 11px;border-radius:9px;cursor:pointer;font:inherit}
+body.wms-light{background:#f3f6fc!important;color:#172238!important;color-scheme:light!important}body.wms-light .card,body.wms-light .panel,body.wms-light .stat-card,body.wms-light .status-line,body.wms-light .shop-item{background:#fff!important;color:#172238!important;border-color:#e0e7f2!important}body.wms-light input,body.wms-light select,body.wms-light textarea{background:#fff!important;color:#172238!important;border-color:#d6dfed!important}body.wms-light th{background:#edf2fb!important;color:#586782!important}body.wms-light td{border-color:#e7edf6!important}body.wms-light .muted,body.wms-light .panel-description,body.wms-light .stat-label,body.wms-light .stat-sub{color:#71809a!important}body.wms-light .upload-zone{background:#f5f8ff!important}body.wms-light .toast{background:#fff!important;color:#172238!important}
+@media(max-width:650px){#wms-global-nav{padding:9px 10px;align-items:flex-start;flex-direction:column}#wms-global-nav .wms-links{gap:5px}#wms-global-nav a,#wms-global-nav button{font-size:11px;padding:7px 8px}}
+</style><style>
+
+/* WMS additive theme corrections: preserve each module's original layout and dark theme. */
+body.wms-light{background:#f3f6fc!important;color:#172238!important;color-scheme:light!important}
+body.wms-light .container,body.wms-light .app,body.wms-light #appShell,body.wms-light main{color:#172238}
+body.wms-light .panel,body.wms-light .card,body.wms-light .metric-card,body.wms-light .metric,
+body.wms-light .stat,body.wms-light .stat-card,body.wms-light .status-line,body.wms-light .login-card,
+body.wms-light .delivery-card,body.wms-light .shop-item,body.wms-light .modal-content,
+body.wms-light .modal-card,body.wms-light .table-wrap,body.wms-light .section-card{
+ background:#fff!important;color:#172238!important;border-color:#dfe6f1!important;
+}
+body.wms-light h1,body.wms-light h2,body.wms-light h3,body.wms-light h4,
+body.wms-light strong,body.wms-light b,body.wms-light label,body.wms-light td,
+body.wms-light .brand-copy,body.wms-light .metric-value,body.wms-light .stat-value{color:#172238}
+body.wms-light p,body.wms-light small,body.wms-light .muted,body.wms-light .mut,
+body.wms-light .subtitle,body.wms-light .panel-description,body.wms-light .stat-label,
+body.wms-light .stat-sub,body.wms-light .metric-label,body.wms-light .metric-note{color:#66758d!important}
+body.wms-light input,body.wms-light select,body.wms-light textarea{
+ background:#fff!important;color:#172238!important;border-color:#cfd9e8!important;
+}
+body.wms-light input::placeholder,body.wms-light textarea::placeholder{color:#8996aa!important}
+body.wms-light table{color:#172238!important}
+body.wms-light th{background:#edf2f9!important;color:#52627a!important}
+body.wms-light td{background:transparent!important;border-color:#e5ebf3!important}
+body.wms-light .upload-zone,body.wms-light .drop-zone{background:#f5f8fd!important;color:#334155!important;border-color:#cbd7e8!important}
+body.wms-light .toast,body.wms-light .dropdown-menu,body.wms-light .popover{background:#fff!important;color:#172238!important;border-color:#dfe6f1!important}
+body.wms-light .modal,body.wms-light .modal-backdrop{color:#172238}
+body.wms-light a:not(#wms-global-nav a){color:#4258bd}
+body.wms-light button:not(#wms-global-nav button){color:inherit}
+#wms-global-nav{background:linear-gradient(100deg,#18264a,#3d4db5 58%,#1b9aa9)!important;color:#fff!important}
+#wms-global-nav *{color:#fff}
+
+</style></head>
+<body>
+<script>(function(){const path=location.pathname;const links=[['/','⌂ Home'],['/settlement/','▤ Settlement'],['/wallet-reopen/','◈ Wallet Reopen'],['/unknown-cash-in/','⇄ Unknown Cash In']];const nav=document.createElement('div');nav.id='wms-global-nav';nav.innerHTML='<div class="wms-brand">✦ WALLET MANAGEMENT</div><div class="wms-links">'+links.map(([href,label])=>'<a href="'+href+'" '+(href!=='/'&&path.startsWith(href)?'aria-current="page"':'')+'>'+label+'</a>').join('')+'<button type="button" id="wmsThemeToggle">☾ Theme</button></div>';document.body.insertBefore(nav,document.body.firstChild);const key='wms-theme';if(localStorage.getItem(key)==='light')document.body.classList.add('wms-light');const b=document.getElementById('wmsThemeToggle');function paint(){b.textContent=document.body.classList.contains('wms-light')?'☾ Dark theme':'☀ Light theme'}paint();b.addEventListener('click',()=>{document.body.classList.toggle('wms-light');localStorage.setItem(key,document.body.classList.contains('wms-light')?'light':'dark');paint()})})();</script>
+
+
+<section id="loginScreen">
+<form class="login-card" id="loginForm">
+<div class="login-logo">ST</div>
+<div class="eyebrow">OPERATIONS WORKSPACE</div>
+<h1>Settlement Portal</h1>
+<p>Sign in to your settlement workspace.</p>
+<div class="field"><label for="username">USERNAME</label><input id="username" name="username" autocomplete="username" required></div>
+<div class="field"><label for="password">PASSWORD</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<button id="loginButton" type="submit">Sign in</button>
+<div id="loginError" class="login-error" role="alert"></div>
+<div class="mut">Use your assigned Agent or Personal account.</div>
+<a href="/" class="login-home-link" aria-label="Back to Wallet Management home">← Back to Home</a>
+</form>
+</section>
+
+<div id="appShell" class="app-hidden">
+<header class="topbar">
+<div class="brand-mark">ST</div>
+<div class="brand-copy">
+<div class="eyebrow">OPERATIONS WORKSPACE</div>
+<h1>Settlement Request Tool</h1>
+<div class="mut">Prepare, review and deliver settlement requests.</div>
+</div>
+<div class="topbar-status"><span class="live-dot"></span><span id="tgStatus">Checking Telegram…</span></div>
+<button id="logoutButton" class="alt" type="button">Log out</button>
+</header>
+
+<section class="metrics">
+<div class="metric-card"><div class="metric-label">SHOPS MATCHED</div><div class="metric-value" id="metricShops">—</div><div class="metric-note">Based on current filters</div></div>
+<div class="metric-card"><div class="metric-label">ACCOUNTS INCLUDED</div><div class="metric-value" id="metricAccounts">—</div><div class="metric-note">Above your threshold</div></div>
+<div class="metric-card metric-accent"><div class="metric-label">TOTAL REQUESTED</div><div class="metric-value" id="metricTotal">—</div><div class="metric-note">Combined settlement amount</div></div>
+</section>
+
+<section class="card delivery-card">
+<div class="section-heading"><div><div class="eyebrow">DELIVERY CHANNEL</div><b>Telegram delivery</b></div><span class="channel-tag">BOT INTEGRATION</span></div>
+<p>Each Shop is mapped to its own Telegram group. Preview each settlement before sending, or use Send to All Groups. Telegram receives a photo preview only.</p>
+</section>
+
+<section class="card upload-card">
+<div class="section-heading"><div><div class="eyebrow">DATA INPUT</div><b>Import settlement sheet</b></div><span class="mut">XLSX · XLS · CSV</span></div>
+<div class="row">
+<div style="flex:2;min-width:200px"><label>Settlement sheet (.xlsx)</label><input type="file" id="f" accept=".xlsx,.xls,.csv"><div class="mut" id="datasetStatus" style="font-size:12px;margin-top:6px">Your Agent/Personal dataset will be saved on this server.</div></div>
+<div style="flex:1;min-width:120px"><label>Only accounts above</label><input type="number" id="th" value="50000"></div>
+<div style="flex:1;min-width:140px"><label>Find shop or leader</label><input id="q" placeholder="Paste names separated by spaces…" autocomplete="off"><div class="mut" style="font-size:11px;margin-top:5px">Paste multiple names with spaces, commas or new lines.</div></div>
+</div>
+<div style="margin-top:10px"><label>Message to put before each table (editable)</label><textarea id="msg" rows="4">Hi team, here is the company settlement request, please help to follow and settle the amount requested. Thank you
+
+Please send your preferred bank type thanks</textarea></div>
+<div class="row" style="margin-top:10px;align-items:center"><button id="all" class="alt" type="button">Copy message only</button><button id="sendAllGroups" type="button">Send to All Groups</button><button id="pauseSending" class="alt" type="button" disabled>Stop Sending</button><button id="resumeSending" class="alt" type="button" disabled>Resume Sending</button><span class="mut" id="sendAllStatus" aria-live="polite"></span><span class="mut" id="stat"></span></div>
+<div class="mut" style="font-size:12px;margin-top:6px">Stop pauses after the current Telegram file finishes. Resume continues from the next unsent file.</div>
+</section>
+
+<div class="results-heading">
+<div><div class="eyebrow">SETTLEMENT BREAKDOWN</div><h2>Shop requests</h2></div>
+<div class="btns" style="align-items:center">
+<span class="mut">Review each group before delivery</span>
+<div class="view-switch"><button type="button" id="viewTable" class="active" aria-pressed="true">Table view</button><button type="button" id="viewList" class="alt" aria-pressed="false">Line details</button></div>
+<button type="button" class="alt" id="toggleShopRequests" aria-controls="out" aria-expanded="true">Hide details</button>
+</div>
+</div>
+<div id="out"></div>
+
+<div id="tgModal" class="modal-backdrop">
+<div class="modal">
+<div class="h"><b id="tgTitle">Telegram preview</b><button class="alt" id="tgClose" type="button">Close</button></div>
+<p id="tgCaption"></p>
+<div class="row zoom-controls" style="align-items:center;margin:10px 0">
+<button class="alt" id="prevPage" type="button">Previous page</button>
+<strong id="pageLabel">Page 1 of 1</strong>
+<button class="alt" id="nextPage" type="button">Next page</button>
+<button class="alt" id="zoomOut" type="button">− Zoom</button>
+<strong id="zoomLevel">100%</strong>
+<button class="alt" id="zoomIn" type="button">+ Zoom</button>
+<button class="alt" id="zoomReset" type="button">Reset</button>
+</div>
+<div class="preview-scroll"><img id="tgImage" alt="High-resolution settlement table preview"></div>
+<div class="status" id="tgMapping"></div>
+<div class="row" style="margin-top:12px">
+<button id="tgSend" type="button">Send all pages to Telegram group</button>
+<span class="status" id="tgResult"></span>
+</div>
+</div>
+</div>
+</div>
+
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+var D=[],L={},telegramShops={},previewGroup=null,previewPages=[],previewPageIndex=0,previewUrl=null,previewZoom=1,shopViewMode='table',G=[],currentRole=null,invalidSettlementRows=[];
+var settlementQueuePaused=false,settlementQueueActive=false;
+var PAGE_SIZE=20;
+var $=function(i){return document.getElementById(i)};
+
+function toast(t){
+ var e=$('toast');e.textContent=t;e.style.opacity=1;
+ setTimeout(function(){e.style.opacity=0},1800);
+}
+function api(url, options) {
+    options = options || {};
+    options.credentials = 'same-origin';
+
+    if (url.startsWith('/api/')) {
+        url = '/settlement' + url;
+    }
+
+    return fetch(url, options);
+}
+async function readJson(response){
+ var data={};try{data=await response.json()}catch(e){}
+ if(!response.ok)throw new Error(data.detail||'Request failed');
+ return data;
+}
+async function checkSession(){
+ try{var data=await readJson(await api('/api/me'));await showApp(data.role)}
+ catch(e){$('loginScreen').classList.remove('app-hidden');$('appShell').classList.add('app-hidden')}
+}
+async function showApp(role){
+ currentRole=role;
+ $('loginScreen').classList.add('app-hidden');
+ $('appShell').classList.remove('app-hidden');
+ document.querySelector('.brand-copy .eyebrow').textContent=(role==='agent'?'AGENT SETTLEMENT':'PERSONAL SETTLEMENT')+' WORKSPACE';
+ await loadTelegramConfig();
+ await loadSavedDataset();
+}
+$('loginForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+ var button=$('loginButton'),error=$('loginError');
+ button.disabled=true;button.textContent='Signing in…';error.textContent='';
+ try{
+  var response=await api('/api/login',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({username:$('username').value.trim(),password:$('password').value})
+  });
+  var data=await readJson(response);
+  $('password').value='';
+  await showApp(data.role);
+ }catch(err){
+  error.textContent=err.message==='Invalid username or password'?'Incorrect username or password.':err.message;
+ }finally{button.disabled=false;button.textContent='Sign in'}
+});
+$('logoutButton').onclick=async function(){
+ try{await api('/api/logout',{method:'POST'})}catch(e){}
+ D=[];L={};G=[];currentRole=null;$('f').value='';$('out').innerHTML='';
+ $('appShell').classList.add('app-hidden');$('loginScreen').classList.remove('app-hidden');
+ $('username').value='';$('password').value='';$('loginError').textContent='You have been signed out.';
+};
+
+function num(v){
+ var n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));
+ return Number.isFinite(n)?n:0;
+}
+function ld(v){
+ v=String(v==null?'':v).trim();
+ return(!v||v[0]==='#'||/^\d+$/.test(v))?'N/A':v;
+}
+function esc(v){
+ return String(v==null?'':v).replace(/[&<>"']/g,function(ch){
+  return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+ });
+}
+function fmt(n){
+ return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function copy(t){
+ try{
+  navigator.clipboard.writeText(t).then(function(){toast('Copied')},fallback);
+ }catch(e){fallback()}
+ function fallback(){
+  var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+  try{document.execCommand('copy');toast('Copied')}catch(e){toast('Copy failed')}
+  a.remove();
+ }
+}
+$('toggleShopRequests').addEventListener('click',function(){
+ var panel=$('out'),expanded=this.getAttribute('aria-expanded')==='true';
+ panel.hidden=expanded;this.setAttribute('aria-expanded',String(!expanded));
+ this.textContent=expanded?'Show details':'Hide details';
+});
+$('viewTable').onclick=function(){
+ shopViewMode='table';$('viewTable').classList.add('active');$('viewTable').classList.remove('alt');
+ $('viewList').classList.remove('active');$('viewList').classList.add('alt');
+ $('viewTable').setAttribute('aria-pressed','true');$('viewList').setAttribute('aria-pressed','false');render();
+};
+$('viewList').onclick=function(){
+ shopViewMode='list';$('viewList').classList.add('active');$('viewList').classList.remove('alt');
+ $('viewTable').classList.remove('active');$('viewTable').classList.add('alt');
+ $('viewList').setAttribute('aria-pressed','false');$('viewTable').setAttribute('aria-pressed','true');render();
+};
+
+async function loadSavedDataset(){
+ try{
+  var data=await readJson(await api('/api/dataset'));
+  D=data.rows||[];L=data.leaders||{};
+  if(data.row_count){
+   $('datasetStatus').textContent='Saved '+data.row_count.toLocaleString()+' rows · '+data.filename+' · '+data.uploaded_at+' (restored from server)';
+  }else{
+   $('datasetStatus').textContent='No saved '+(currentRole==='agent'?'Agent':'Personal')+' dataset yet. Upload an Excel file.';
+  }
+  render();
+ }catch(err){
+  $('datasetStatus').textContent='Could not restore saved data: '+err.message;render();
+ }
+}
+
+$('f').onchange=function(e){
+ var file=e.target.files[0];if(!file)return;
+ var reader=new FileReader();
+ reader.onload=async function(){
+  try{
+   var wb=XLSX.read(reader.result,{type:'array'});
+   var rows=function(name){
+    var sheet=wb.Sheets[name];
+    return sheet?XLSX.utils.sheet_to_json(sheet,{header:1,raw:false,defval:''}):[];
+   };
+   var newLeaders={};
+   rows('SUMMARY').slice(1).forEach(function(x){
+    if(x[1])newLeaders[String(x[1]).trim()]=ld(x[0]);
+   });
+   var sourceRows=rows('DATA').length?rows('DATA'):rows(wb.SheetNames[0]);
+   var newRows=[];invalidSettlementRows=[];
+   sourceRows.slice(1).forEach(function(x,index){
+    var shop=String(x[1]||'').trim(),account=String(x[3]||'').trim();
+    var rawAmount=String(x[4]==null?'':x[4]).trim();
+    var parsedAmount=parseFloat(rawAmount.replace(/[^0-9.\-]/g,''));
+    var amountValid=rawAmount!==''&&Number.isFinite(parsedAmount);
+    if(shop&&account&&amountValid){
+     newRows.push({s:shop,a:account,m:parsedAmount,l:newLeaders[shop]||ld(x[0])});
+    }else if(x.some(function(v){return String(v==null?'':v).trim()!=='';})){
+     var issues=[];
+     if(!shop)issues.push('Shop name is missing');
+     if(!account)issues.push('Account is missing');
+     if(!amountValid)issues.push('Settlement amount is missing or invalid');
+     invalidSettlementRows.push({shop:shop,account:account,excel_row:index+2,reason:issues.join('; '),raw_values:x.slice(0,6)});
+    }
+   });
+   if(!newRows.length)throw new Error('No valid settlement rows found. Invalid rows were detected, but at least one valid row is required to save the dataset.');
+   $('datasetStatus').textContent='Saving '+newRows.length+' rows to '+currentRole+' dataset…';
+   var saved=await readJson(await api('/api/dataset',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({filename:file.name,rows:newRows,leaders:newLeaders})
+   }));
+   D=newRows;L=newLeaders;
+   $('datasetStatus').textContent='Saved '+saved.row_count.toLocaleString()+' valid rows · '+invalidSettlementRows.length+' invalid rows excluded from sending and report · '+saved.filename+' · '+saved.uploaded_at+' (server database)';
+   render();toast('Excel saved successfully');
+  }catch(err){
+   $('datasetStatus').textContent='Upload not saved: '+err.message;toast('Could not save Excel file');
+  }
+ };
+ reader.readAsArrayBuffer(file);
+};
+
+$('th').oninput=$('q').oninput=function(){render()};
+
+function render(){
+ var threshold=num($('th').value);
+ var terms=$('q').value.toLowerCase().split(/[\s,;]+/).map(function(v){return v.trim()}).filter(Boolean);
+ var grouped={};
+ D.forEach(function(x){
+  if(num(x.m)>threshold)(grouped[x.s]=grouped[x.s]||[]).push(x);
+ });
+ G=Object.keys(grouped).sort().filter(function(shop){
+  return !terms.length||terms.some(function(q){
+   return shop.toLowerCase().indexOf(q)>=0||(L[shop]||'').toLowerCase().indexOf(q)>=0;
+  });
+ }).map(function(shop){
+  return{s:shop,l:L[shop]||'N/A',r:grouped[shop].sort(function(a,b){return a.a<b.a?-1:a.a>b.a?1:0})};
+ });
+
+ var total=0,count=0,html='';
+ G.forEach(function(g,i){
+  var sum=0;g.r.forEach(function(x){sum+=num(x.m)});
+  total+=sum;count+=g.r.length;g.sum=sum;
+  var pageCount=Math.ceil(g.r.length/PAGE_SIZE);
+  html+='<div class="card"><div class="h"><b>'+esc(g.s)+' <span class="mut">· '+esc(g.l)+'</span></b><div class="btns">';
+  html+='<button data-c="b'+i+'" type="button">Copy table + text</button>';
+  html+='<button class="alt" data-c="t'+i+'" type="button">Table image only</button>';
+  html+='<button class="alt" data-c="m'+i+'" type="button">Text only</button>';
+  html+='<button data-send="'+i+'" type="button">Preview Telegram ('+pageCount+' page'+(pageCount===1?'':'s')+')</button></div></div>';
+
+  if(shopViewMode==='list'){
+   html+='<div class="line-list">';
+   g.r.forEach(function(x){
+    html+='<div class="line-item"><span class="line-account">'+esc(x.a)+'</span><span class="line-amount">'+fmt(x.m)+'</span></div>';
+   });
+   html+='<div class="line-total"><span>TOTAL · '+g.r.length+' accounts</span><span>'+fmt(sum)+'</span></div></div>';
+  }else{
+   html+='<div class="tw"><table><tr><th>LEADER</th><th>SHOP</th><th>ACCOUNTS</th><th>REQUESTED AMOUNT</th></tr>';
+   g.r.forEach(function(x){
+    html+='<tr><td>'+esc(g.l)+'</td><td>'+esc(g.s)+'</td><td>'+esc(x.a)+'</td><td class="n">'+fmt(x.m)+'</td></tr>';
+   });
+   html+='<tr class="t"><td></td><td></td><td>TOTAL</td><td class="n">'+fmt(sum)+'</td></tr></table></div>';
+  }
+  html+='</div>';
+ });
+ $('out').innerHTML=html||'<div class="card mut">'+(D.length?'No accounts above this amount.':'Upload your sheet to start.')+'</div>';
+ $('stat').textContent=D.length?G.length+' shops, '+count+' accounts, total '+fmt(total):'';
+ $('metricShops').textContent=D.length?G.length.toLocaleString('en-US'):'—';
+ $('metricAccounts').textContent=D.length?count.toLocaleString('en-US'):'—';
+ $('metricTotal').textContent=D.length?fmt(total):'—';
+
+ Array.prototype.forEach.call(document.querySelectorAll('[data-c]'),function(button){
+  button.onclick=function(){
+   var i=+button.dataset.c.slice(1),kind=button.dataset.c[0],g=G[i];
+   if(kind==='m')copy(txt(g));
+   else rich(g,kind==='b');
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll('[data-send]'),function(button){
+  button.onclick=function(){openTelegramPreview(+button.dataset.send)};
+ });
+}
+
+function txt(g){return $('msg').value}
+
+function splitPages(g){
+ var pages=[];
+ for(var i=0;i<g.r.length;i+=PAGE_SIZE){
+  var pageRows=g.r.slice(i,i+PAGE_SIZE);
+  var sum=pageRows.reduce(function(total,x){return total+num(x.m)},0);
+  pages.push({
+   s:g.s,l:g.l,r:pageRows,sum:sum,
+   page:i/PAGE_SIZE+1,
+   totalPages:Math.ceil(g.r.length/PAGE_SIZE),
+   totalAccounts:g.r.length
+  });
+ }
+ return pages;
+}
+
+function png(g){
+ return new Promise(function(resolve,reject){
+  try{
+   var W=[360,510,360],SCALE=3,ROW_HEIGHT=66,TOP_HEIGHT=100;
+   var rows=g.r.map(function(x){return[g.s,x.a,fmt(x.m)]});
+   var all=[['SHOP','ACCOUNT','REQUEST AMOUNT']].concat(rows).concat([['','TOTAL · '+g.r.length+' ACCOUNTS',fmt(g.sum)]]);
+   var totalW=W.reduce(function(a,b){return a+b},0);
+   var logicalHeight=TOP_HEIGHT+ROW_HEIGHT*all.length+35;
+   var canvas=document.createElement('canvas');
+   canvas.width=totalW*SCALE;
+   canvas.height=logicalHeight*SCALE;
+   var ctx=canvas.getContext('2d',{alpha:false});
+   ctx.scale(SCALE,SCALE);
+   ctx.fillStyle='#f1f5fb';ctx.fillRect(0,0,totalW,logicalHeight);
+   ctx.fillStyle='#10213b';ctx.fillRect(0,0,totalW,TOP_HEIGHT);
+   ctx.fillStyle='#fff';ctx.font='bold 32px Arial';
+   ctx.textAlign='left';ctx.textBaseline='middle';
+   ctx.fillText('SETTLEMENT REQUEST',24,TOP_HEIGHT/2);
+   ctx.fillStyle='#a9caff';ctx.font='bold 16px Arial';
+   ctx.fillText('PAGE '+(g.page||1)+' OF '+(g.totalPages||1),totalW-220,TOP_HEIGHT/2);
+
+   all.forEach(function(row,j){
+    var x=0,y=TOP_HEIGHT+j*ROW_HEIGHT;
+    var isHeader=j===0,isTotal=j===all.length-1;
+    row.forEach(function(value,k){
+     var w=W[k];
+     if(isTotal&&k===2)ctx.fillStyle='#FFD43B';
+     else if(isTotal)ctx.fillStyle='#d7e8ff';
+     else if(isHeader)ctx.fillStyle='#24466f';
+     else ctx.fillStyle=j%2?'#ffffff':'#edf2f8';
+     ctx.fillRect(x,y,w,ROW_HEIGHT);
+     ctx.strokeStyle='#9eafc3';ctx.lineWidth=1;
+     ctx.strokeRect(x+.5,y+.5,w-1,ROW_HEIGHT-1);
+     ctx.fillStyle=isHeader?'#ffffff':(isTotal&&k===2?'#10213b':'#172b45');
+     if(isHeader)ctx.font='bold 21px Arial';
+     else if(isTotal)ctx.font=k===2?'bold 31px Arial':'bold 21px Arial';
+     else ctx.font='21px Arial';
+     ctx.textAlign=k===2?'right':'left';ctx.textBaseline='middle';
+     ctx.fillText(String(value),k===2?x+w-22:x+22,y+ROW_HEIGHT/2,w-44);
+     x+=w;
+    });
+   });
+   canvas.toBlob(function(blob){
+    if(blob)resolve(blob);else reject(new Error('Could not create high-resolution PNG'));
+   },'image/png');
+  }catch(e){reject(e)}
+ });
+}
+
+function rich(g,withText){
+ var firstPage=splitPages(g)[0];
+ if(!firstPage){toast('No rows to copy');return}
+ var tablePromise=png(firstPage);
+ if(!window.ClipboardItem||!navigator.clipboard||!navigator.clipboard.write){
+  copy(txt(g));toast('Image copy unavailable; text copied');return;
+ }
+ var items={'image/png':tablePromise};
+ if(withText)items['text/plain']=Promise.resolve(new Blob([txt(g)],{type:'text/plain'}));
+ navigator.clipboard.write([new ClipboardItem(items)]).then(
+  function(){toast('Copied first page image'+(withText?' + text':''))},
+  function(){copy(txt(g));toast('Image blocked; text copied')}
+ );
+}
+
+async function loadTelegramConfig(){
+ try{
+  var data=await readJson(await api('/api/shops'));
+  telegramShops=data.shops||{};
+  var count=Object.keys(telegramShops).length;
+  $('tgStatus').textContent=count?count+' Shop group(s) configured':'No Shop groups configured yet';
+  document.querySelector('.live-dot').style.background=count?'#42d69a':'#e4a94b';
+ }catch(e){
+  $('tgStatus').textContent='Telegram config unavailable';
+  document.querySelector('.live-dot').style.background='#ff7777';
+ }
+}
+
+/* Preview-only zoom. The generated Telegram image is never modified. */
+function applyPreviewZoom(){
+ var img=$('tgImage');
+ if(!img.naturalWidth)return;
+ img.style.width=Math.round(img.naturalWidth*previewZoom)+'px';
+ img.style.height='auto';
+ $('zoomLevel').textContent=Math.round(previewZoom*100)+'%';
+}
+
+$('tgImage').onload=applyPreviewZoom;
+
+function updatePreview(){
+ if(!previewPages.length)return;
+ var page=previewPages[previewPageIndex];
+ $('pageLabel').textContent='Page '+(previewPageIndex+1)+' of '+previewPages.length;
+ $('prevPage').disabled=previewPageIndex===0;
+ $('nextPage').disabled=previewPageIndex===previewPages.length-1;
+ $('tgSend').disabled=!Object.prototype.hasOwnProperty.call(telegramShops,previewGroup.s);
+
+ png(page).then(function(blob){
+  if(previewUrl)URL.revokeObjectURL(previewUrl);
+  previewUrl=URL.createObjectURL(blob);
+  $('tgImage').src=previewUrl;
+ }).catch(function(err){$('tgResult').textContent=err.message});
+}
+
+function openTelegramPreview(i){
+ var g=G[i];if(!g)return;
+ previewGroup=g;
+ previewPages=splitPages(g);
+ previewPageIndex=0;
+previewZoom=0.3;
+$('zoomLevel').textContent='30%';
+ $('tgTitle').textContent='Telegram preview — '+g.s;
+ $('tgCaption').textContent=txt(g);
+ $('tgResult').textContent='';
+ $('tgResult').className='status';
+ var configured=Object.prototype.hasOwnProperty.call(telegramShops,g.s);
+ $('tgMapping').textContent=configured?'Telegram group mapping found for this Shop.':'No Telegram group ID configured for this Shop. Add it to the role-specific groups file.';
+ $('tgMapping').className=configured?'status ok':'status bad';
+ $('tgSend').disabled=!configured;
+ $('tgModal').style.display='block';
+ updatePreview();
+}
+
+$('prevPage').onclick=function(){
+ if(previewPageIndex>0){
+  previewPageIndex--;
+  updatePreview();
+ }
+};
+$('nextPage').onclick=function(){
+ if(previewPageIndex<previewPages.length-1){
+  previewPageIndex++;
+  updatePreview();
+ }
+};
+
+$('zoomIn').onclick=function(){
+ previewZoom=Math.min(2,+(previewZoom+0.1).toFixed(2));
+ applyPreviewZoom();
+};
+$('zoomOut').onclick=function(){
+ previewZoom=Math.max(0.3,+(previewZoom-0.1).toFixed(2));
+ applyPreviewZoom();
+};
+$('zoomReset').onclick=function(){
+ previewZoom=0.3;
+ applyPreviewZoom();
+};
+$('tgClose').onclick=function(){
+ $('tgModal').style.display='none';
+ if(previewUrl)URL.revokeObjectURL(previewUrl);
+ previewUrl=null;
+ $('tgImage').removeAttribute('src');
+ $('tgImage').style.width='auto';
+ previewZoom=1;
+ $('zoomLevel').textContent='100%';
+};
+$('tgModal').onclick=function(e){
+ if(e.target===$('tgModal'))$('tgClose').click();
+};
+
+function blobToBase64(blob){
+ return new Promise(function(resolve,reject){
+  var reader=new FileReader();
+  reader.onload=function(){resolve(String(reader.result).split(',')[1])};
+  reader.onerror=function(){reject(new Error('Could not prepare table image'))};
+  reader.readAsDataURL(blob);
+ }
+ );
+}
+
+/* Pause/resume controls for multi-file Telegram sending. An in-flight
+   Telegram request is allowed to finish; no next file starts while paused. */
+function updateSettlementQueueControls(){
+ $('pauseSending').disabled=!settlementQueueActive||settlementQueuePaused;
+ $('resumeSending').disabled=!settlementQueueActive||!settlementQueuePaused;
+}
+function beginSettlementQueue(){
+ settlementQueueActive=true;
+ settlementQueuePaused=false;
+ updateSettlementQueueControls();
+}
+function endSettlementQueue(){
+ settlementQueueActive=false;
+ settlementQueuePaused=false;
+ updateSettlementQueueControls();
+}
+async function waitForSettlementResume(){
+ while(settlementQueuePaused){
+  $('sendAllStatus').textContent='Sending paused. Click Resume Sending to continue.';
+  await new Promise(function(resolve){setTimeout(resolve,200)});
+ }
+}
+
+/* Each page is sent as a photo only. */
+async function sendOnePage(g){
+ await waitForSettlementResume();
+ var imageBlob=await png(g);
+ var imageBase64=await blobToBase64(imageBlob);
+ return readJson(await api('/api/send',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({
+   shop:g.s,
+   caption:txt(g)+'\nPage '+(g.page||1)+' of '+(g.totalPages||1),
+   image_base64:imageBase64
+  })
+ }));
+}
+async function sendGroup(g){
+ var pages=splitPages(g),results=[];
+ for(var i=0;i<pages.length;i++){
+  results.push(await sendOnePage(pages[i]));
+ }
+ return{ok:true,pages_sent:results.length,results:results};
+}
+
+$('tgSend').onclick=async function(){
+ if(!previewGroup)return;
+ var button=$('tgSend');
+ button.disabled=true;
+ beginSettlementQueue();
+ $('tgResult').textContent='Sending all pages…';
+ $('tgResult').className='status';
+ try{
+  var result=await sendGroup(previewGroup);
+  $('tgResult').textContent='Successfully sent '+result.pages_sent+' page(s). Photo preview only.';
+  $('tgResult').className='status ok';
+  toast('Telegram delivery completed');
+ }catch(err){
+  $('tgResult').textContent='Delivery failed: '+err.message;
+  $('tgResult').className='status bad';
+ }finally{
+  endSettlementQueue();
+  button.disabled=!Object.prototype.hasOwnProperty.call(telegramShops,previewGroup.s);
+ }
+};
+
+$('all').onclick=function(){copy($('msg').value)};
+
+function getAllSettlementGroups(){
+ var threshold=num($('th').value),grouped={};
+ D.forEach(function(x){
+  if(num(x.m)>threshold)(grouped[x.s]=grouped[x.s]||[]).push(x);
+ });
+ return Object.keys(grouped).sort().map(function(shop){
+  var rows=grouped[shop].sort(function(a,b){return a.a<b.a?-1:a.a>b.a?1:0});
+  var sum=rows.reduce(function(total,x){return total+num(x.m)},0);
+  return{s:shop,l:L[shop]||'N/A',r:rows,sum:sum};
+ });
+}
+
+
+function showSettlementDeliveryReport(reportText){
+ var old=document.getElementById('settlementDeliveryReport');
+ if(old)old.remove();
+ var wrap=document.createElement('div');
+ wrap.id='settlementDeliveryReport';
+ wrap.style.cssText='position:fixed;inset:0;z-index:99999;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;';
+ var panel=document.createElement('div');
+ panel.style.cssText='width:min(900px,96vw);max-height:88vh;overflow:auto;background:var(--card,#142033);color:inherit;border:1px solid #64748b;border-radius:14px;padding:18px;box-shadow:0 20px 60px #0008;';
+ var heading=document.createElement('h2');heading.textContent='Settlement Delivery Report';
+ var note=document.createElement('p');note.textContent='Account-level results for every sent, failed, or skipped shop.';
+ var pre=document.createElement('pre');pre.textContent=reportText;pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 monospace;max-height:60vh;overflow:auto;padding:12px;background:#0002;border-radius:8px;';
+ var actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px;';
+ var copyBtn=document.createElement('button');copyBtn.textContent='Copy full report';copyBtn.onclick=function(){copy(reportText);};
+ var closeBtn=document.createElement('button');closeBtn.textContent='Close';closeBtn.className='alt';closeBtn.onclick=function(){wrap.remove();};
+ actions.append(copyBtn,closeBtn);panel.append(heading,note,pre,actions);wrap.append(panel);document.body.append(wrap);
+}
+$('sendAllGroups').onclick=async function(){
+ var button=$('sendAllGroups'),status=$('sendAllStatus');
+ var groups=getAllSettlementGroups();
+ var ready=groups.filter(function(g){return Object.prototype.hasOwnProperty.call(telegramShops,g.s)});
+ var missing=groups.length-ready.length;
+ if(!groups.length){toast('No qualifying Shop groups to send');return}
+ if(!ready.length){status.textContent='No matching Telegram group IDs configured';return}
+ var totalPages=ready.reduce(function(n,g){return n+Math.ceil(g.r.length/PAGE_SIZE)},0);
+ if(!window.confirm(
+  'Send settlement tables to '+ready.length+' '+(currentRole==='agent'?'Agent':'Personal')+' Telegram group(s)?\n'+
+  'Total image pages: '+totalPages+'\n'+
+  'Each page will be sent as a photo preview only.\n'+
+  (missing?missing+' Shop(s) will be skipped.\n':'')+
+  '\nThis will send immediately. Continue?'
+ ))return;
+
+ button.disabled=true;
+ $('all').disabled=true;
+ beginSettlementQueue();
+ var sent=0,failed=[],completedPages=0,report=[];
+ try{
+  for(var i=0;i<ready.length;i++){
+   await waitForSettlementResume();
+   var g=ready[i];
+   var accountLines=g.r.map(function(row){
+    return '    - '+row.a+' | Amount: '+fmt(row.m);
+   }).join('\n');
+   status.textContent='Sending '+(i+1)+'/'+ready.length+': '+g.s;
+   var pages=splitPages(g),sentAccounts=[],failedAccounts=[],pageErrors=[];
+   for(var p=0;p<pages.length;p++){
+    await waitForSettlementResume();
+    try{
+     await sendOnePage(pages[p]);
+     completedPages++;
+     (pages[p].r||[]).forEach(function(row){sentAccounts.push(row)});
+    }catch(pageErr){
+     pageErrors.push('Page '+(p+1)+': '+pageErr.message);
+     (pages[p].r||[]).forEach(function(row){failedAccounts.push(row)});
+    }
+   }
+   if(sentAccounts.length)sent++;
+   if(failedAccounts.length){
+    failed.push(g.s+': '+failedAccounts.length+' account(s) not sent');
+   }
+   var sentLines=sentAccounts.map(function(row){return '    - '+row.a+' | Amount: '+fmt(row.m)}).join('\n');
+   var failedLines=failedAccounts.map(function(row){return '    - '+row.a+' | Amount: '+fmt(row.m)}).join('\n');
+   report.push(
+    (sentAccounts.length?'SENT':'NO ACCOUNTS SENT')+' | Shop: '+g.s+' | Telegram group: '+g.l+' | Chat ID: '+(telegramShops[g.s]||'NOT CONFIGURED')+
+    ' | Accounts sent: '+sentAccounts.length+' | Pages attempted: '+pages.length+'\n'+
+    (sentLines?'SENT ACCOUNTS:\n'+sentLines+'\n':'')+
+    (failedLines?'FAILED ACCOUNTS:\n'+failedLines+'\n':'')+
+    (pageErrors.length?'ERRORS: '+pageErrors.join(' | '):'')
+   );
+  }
+  groups.filter(function(g){return !Object.prototype.hasOwnProperty.call(telegramShops,g.s)}).forEach(function(g){
+   report.push(
+    'SKIPPED | Shop: '+g.s+' | Telegram group: '+(g.l||'N/A')+' | Chat ID: NOT CONFIGURED | Missing Telegram group mapping | Accounts: '+g.r.length+
+    '\n'+g.r.map(function(row){return '    - '+row.a+' | Amount: '+fmt(row.m)}).join('\n')
+   );
+  });
+  status.textContent='Finished: '+sent+' sent, '+failed.length+' failed, '+missing+' skipped. Pages sent: '+completedPages+'.';
+  var finalReport='SETTLEMENT DELIVERY REPORT\n'+
+   'Excel dataset: Current uploaded Excel dataset\n'+
+   'Mapping file: '+(currentRole==='agent'?'groups_agent.json':'groups_personal.json')+'\n'+
+   'Role: '+currentRole+'\n\n'+
+   'Groups sent: '+sent+'\nGroups failed: '+failed.length+
+   '\nGroups skipped: '+missing+'\nPhoto pages sent: '+completedPages+
+   '\n\nACCOUNT-BY-ACCOUNT RESULTS\n\n'+report.join('\n\n');
+  showSettlementDeliveryReport(finalReport);
+  if(failed.length)toast('Completed with '+failed.length+' failed group(s)');
+  else toast('Sent to '+sent+' Telegram groups');
+ }finally{
+  endSettlementQueue();
+  button.disabled=false;
+  $('all').disabled=false;
+ }
+};
+
+
+$('pauseSending').onclick=function(){
+ if(!settlementQueueActive)return;
+ settlementQueuePaused=true;
+ updateSettlementQueueControls();
+ $('sendAllStatus').textContent='Stopping after the current Telegram file…';
+};
+$('resumeSending').onclick=function(){
+ if(!settlementQueueActive)return;
+ settlementQueuePaused=false;
+ updateSettlementQueueControls();
+ $('sendAllStatus').textContent='Resuming Telegram delivery…';
+};
+
+checkSession();
+</script>
+
+
+
+
+
+</body>
+</html>

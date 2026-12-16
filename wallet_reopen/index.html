@@ -1,0 +1,2077 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzM5NzhlNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE4YTZhNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTE0IDE4aDhsNyAyMyA3LTIzaDdsNyAyMyA3LTIzaDhMNTMgNDhoLThsLTctMjEtNyAyMWgtOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wallet Reopen Monitor</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg:#08111f;
+    --panel:#101d30;
+    --panel2:#16253b;
+    --border:#293b55;
+    --text:#e8eef8;
+    --muted:#91a2bb;
+    --blue:#3985f6;
+    --green:#22c58b;
+    --red:#ef5b68;
+    --orange:#f2a640;
+    --purple:#a78bfa;
+    --radius:13px;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    padding:22px;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+
+.container { max-width:1500px; margin:auto; }
+
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+
+h1 { margin:0; font-size:25px; }
+
+.subtitle {
+    color:var(--muted);
+    margin-top:7px;
+    font-size:13px;
+}
+
+.panel {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:19px;
+    margin-bottom:18px;
+}
+
+.panel h2 { font-size:17px; margin:0 0 16px; }
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(150px,1fr));
+    gap:13px;
+    margin-bottom:18px;
+}
+
+.stat {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:17px;
+}
+
+.stat-label { color:var(--muted); font-size:12px; }
+
+.stat-value {
+    font-size:27px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.stat-value.blue { color:#60a5fa; }
+.stat-value.green { color:var(--green); }
+.stat-value.orange { color:var(--orange); }
+.stat-value.red { color:var(--red); }
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+}
+
+input,textarea,select {
+    width:100%;
+    background:#0a1526;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:11px;
+    color:var(--text);
+    outline:none;
+    font-size:13px;
+}
+
+input:focus,textarea:focus,select:focus {
+    border-color:var(--blue);
+}
+
+textarea {
+    resize:vertical;
+    min-height:110px;
+    line-height:1.6;
+}
+
+label {
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:7px;
+}
+
+.field { margin-bottom:14px; }
+
+button {
+    border:0;
+    border-radius:8px;
+    padding:11px 16px;
+    font-weight:bold;
+    font-size:12px;
+    cursor:pointer;
+    color:white;
+    background:var(--blue);
+}
+
+button:hover { filter:brightness(1.12); }
+
+button:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.btn-green { background:#138b65; }
+.btn-red { background:#b83e4a; }
+.btn-orange { background:#a66b17; }
+.btn-gray { background:#35465f; }
+.btn-purple { background:#7554c7; }
+
+.button-row,.tracker-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:12px;
+}
+
+.status {
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+    background:#26364d;
+    color:#cbd5e1;
+    white-space:nowrap;
+}
+
+.status.success { background:#123e35; color:#61e2b4; }
+.status.warning { background:#49351b; color:#ffc36c; }
+.status.danger { background:#4b222b; color:#ff929b; }
+.status.info { background:#18375c; color:#8fc1ff; }
+.status.purple { background:#34265b; color:#c4aaff; }
+
+.connection {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+.dot {
+    width:9px;
+    height:9px;
+    display:inline-block;
+    border-radius:50%;
+    background:var(--orange);
+}
+
+.dot.online { background:var(--green); }
+.dot.offline { background:var(--red); }
+
+.table-wrap { width:100%; overflow-x:auto; }
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:12px;
+    min-width:650px;
+}
+
+th {
+    color:#9fb1ca;
+    text-align:left;
+    background:#14243a;
+    padding:12px;
+    white-space:nowrap;
+}
+
+td {
+    border-bottom:1px solid var(--border);
+    padding:12px;
+    vertical-align:middle;
+}
+
+tr:hover td { background:#14243a; }
+
+.empty {
+    text-align:center;
+    color:var(--muted);
+    padding:25px;
+}
+
+.group-list {
+    max-height:260px;
+    overflow-y:auto;
+    background:#0a1526;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:8px;
+}
+
+.group-item {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:9px;
+    border-bottom:1px solid #1d2c40;
+    font-size:12px;
+    margin:0;
+}
+
+.group-item:last-child { border-bottom:0; }
+
+.group-item input {
+    width:auto;
+    margin:0;
+}
+
+.group-name {
+    flex:1;
+    color:var(--text);
+}
+
+.small-text {
+    font-size:11px;
+    color:var(--muted);
+}
+
+.preview-message {
+    background:#0a1526;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:14px;
+    line-height:1.7;
+    font-size:13px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    margin-top:12px;
+}
+
+.char-count {
+    text-align:right;
+    font-size:11px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.alert {
+    padding:12px;
+    border-radius:8px;
+    font-size:12px;
+    margin-top:12px;
+    display:none;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.alert.show { display:block; }
+.alert.error { background:#431f29; color:#ffb0b8; }
+.alert.success { background:#12392f; color:#75e5bd; }
+.alert.info { background:#18304c; color:#a8d0ff; }
+
+.section-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.template-note {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:8px;
+    line-height:1.5;
+}
+
+@media(max-width:900px) {
+    .stats { grid-template-columns:repeat(2,1fr); }
+    .grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:520px) {
+    body { padding:12px; }
+    .stats { grid-template-columns:1fr 1fr; }
+    .stat-value { font-size:22px; }
+    h1 { font-size:21px; }
+    .panel { padding:14px; }
+}
+</style>
+<style>
+/* Shared Wallet Management navigation + theme layer */
+#wms-global-nav{position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;margin:0 0 18px;background:linear-gradient(100deg,#18264a,#3d4db5 58%,#1b9aa9);color:#fff;box-shadow:0 8px 28px #14264a2b;font:600 13px/1.3 Inter,system-ui,sans-serif}
+#wms-global-nav .wms-brand{font-weight:850;letter-spacing:.2px;white-space:nowrap}#wms-global-nav .wms-links{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#wms-global-nav a{color:#fff;text-decoration:none;padding:8px 11px;border-radius:9px;background:#ffffff15}#wms-global-nav a:hover,#wms-global-nav a[aria-current=page]{background:#ffffff30}#wms-global-nav button{border:1px solid #ffffff55;background:#ffffff18;color:#fff;padding:8px 11px;border-radius:9px;cursor:pointer;font:inherit}
+body.wms-light{background:#f3f6fc!important;color:#172238!important;color-scheme:light!important}body.wms-light .card,body.wms-light .panel,body.wms-light .stat-card,body.wms-light .status-line,body.wms-light .shop-item{background:#fff!important;color:#172238!important;border-color:#e0e7f2!important}body.wms-light input,body.wms-light select,body.wms-light textarea{background:#fff!important;color:#172238!important;border-color:#d6dfed!important}body.wms-light th{background:#edf2fb!important;color:#586782!important}body.wms-light td{border-color:#e7edf6!important}body.wms-light .muted,body.wms-light .panel-description,body.wms-light .stat-label,body.wms-light .stat-sub{color:#71809a!important}body.wms-light .upload-zone{background:#f5f8ff!important}body.wms-light .toast{background:#fff!important;color:#172238!important}
+@media(max-width:650px){#wms-global-nav{padding:9px 10px;align-items:flex-start;flex-direction:column}#wms-global-nav .wms-links{gap:5px}#wms-global-nav a,#wms-global-nav button{font-size:11px;padding:7px 8px}}
+</style><style>
+
+/* WMS additive theme corrections: preserve each module's original layout and dark theme. */
+body.wms-light{background:#f3f6fc!important;color:#172238!important;color-scheme:light!important}
+body.wms-light .container,body.wms-light .app,body.wms-light #appShell,body.wms-light main{color:#172238}
+body.wms-light .panel,body.wms-light .card,body.wms-light .metric-card,body.wms-light .metric,
+body.wms-light .stat,body.wms-light .stat-card,body.wms-light .status-line,body.wms-light .login-card,
+body.wms-light .delivery-card,body.wms-light .shop-item,body.wms-light .modal-content,
+body.wms-light .modal-card,body.wms-light .table-wrap,body.wms-light .section-card{
+ background:#fff!important;color:#172238!important;border-color:#dfe6f1!important;
+}
+body.wms-light h1,body.wms-light h2,body.wms-light h3,body.wms-light h4,
+body.wms-light strong,body.wms-light b,body.wms-light label,body.wms-light td,
+body.wms-light .brand-copy,body.wms-light .metric-value,body.wms-light .stat-value{color:#172238}
+body.wms-light p,body.wms-light small,body.wms-light .muted,body.wms-light .mut,
+body.wms-light .subtitle,body.wms-light .panel-description,body.wms-light .stat-label,
+body.wms-light .stat-sub,body.wms-light .metric-label,body.wms-light .metric-note{color:#66758d!important}
+body.wms-light input,body.wms-light select,body.wms-light textarea{
+ background:#fff!important;color:#172238!important;border-color:#cfd9e8!important;
+}
+body.wms-light input::placeholder,body.wms-light textarea::placeholder{color:#8996aa!important}
+body.wms-light table{color:#172238!important}
+body.wms-light th{background:#edf2f9!important;color:#52627a!important}
+body.wms-light td{background:transparent!important;border-color:#e5ebf3!important}
+body.wms-light .upload-zone,body.wms-light .drop-zone{background:#f5f8fd!important;color:#334155!important;border-color:#cbd7e8!important}
+body.wms-light .toast,body.wms-light .dropdown-menu,body.wms-light .popover{background:#fff!important;color:#172238!important;border-color:#dfe6f1!important}
+body.wms-light .modal,body.wms-light .modal-backdrop{color:#172238}
+body.wms-light a:not(#wms-global-nav a){color:#4258bd}
+body.wms-light button:not(#wms-global-nav button){color:inherit}
+#wms-global-nav{background:linear-gradient(100deg,#18264a,#3d4db5 58%,#1b9aa9)!important;color:#fff!important}
+#wms-global-nav *{color:#fff}
+
+</style></head>
+
+<body>
+<script>(function(){const path=location.pathname;const links=[['/','⌂ Home'],['/settlement/','▤ Settlement'],['/wallet-reopen/','◈ Wallet Reopen'],['/unknown-cash-in/','⇄ Unknown Cash In']];const nav=document.createElement('div');nav.id='wms-global-nav';nav.innerHTML='<div class="wms-brand">✦ WALLET MANAGEMENT</div><div class="wms-links">'+links.map(([href,label])=>'<a href="'+href+'" '+(href!=='/'&&path.startsWith(href)?'aria-current="page"':'')+'>'+label+'</a>').join('')+'<button type="button" id="wmsThemeToggle">☾ Theme</button></div>';document.body.insertBefore(nav,document.body.firstChild);const key='wms-theme';if(localStorage.getItem(key)==='light')document.body.classList.add('wms-light');const b=document.getElementById('wmsThemeToggle');function paint(){b.textContent=document.body.classList.contains('wms-light')?'☾ Dark theme':'☀ Light theme'}paint();b.addEventListener('click',()=>{document.body.classList.toggle('wms-light');localStorage.setItem(key,document.body.classList.contains('wms-light')?'light':'dark');paint()})})();</script>
+
+<div class="container">
+
+<header>
+    <div>
+        <h1>Wallet Reopen Monitor</h1>
+        <div class="subtitle">
+            Wallet balance monitoring, Telegram notifications and automatic follow-up
+        </div>
+    </div>
+
+    <div class="connection">
+        <span class="dot" id="serverDot"></span>
+        <span class="small-text" id="serverStatus">Checking server...</span>
+        <span class="status" id="telegramStatus">Telegram checking</span>
+    </div>
+</header>
+
+<div class="stats">
+    <div class="stat">
+        <div class="stat-label">Total Accounts</div>
+        <div class="stat-value blue" id="totalAccounts">0</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Below Threshold</div>
+        <div class="stat-value orange" id="belowThreshold">0</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Eligible Notifications</div>
+        <div class="stat-value green" id="newNotifications">0</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Follow-ups Due</div>
+        <div class="stat-value red" id="followupsDue">0</div>
+    </div>
+</div>
+
+<!-- EXCEL MONITOR -->
+
+<div class="panel">
+    <h2>1. Excel Wallet Balance Monitor</h2>
+
+    <div class="grid">
+        <div>
+            <div class="field">
+                <label>Upload Excel File (.xlsx / .xlsm)</label>
+                <input type="file" id="excelFile" accept=".xlsx,.xlsm">
+            </div>
+
+            <div class="field">
+                <label>Balance Threshold</label>
+                <input type="number" id="threshold" value="10000" min="0" step="0.01">
+            </div>
+
+            <div class="field">
+                <label>Automatic Follow-up Delay (minutes)</label>
+                <input type="number" id="followupMinutes" value="60" min="1" max="10080">
+            </div>
+
+            <div class="button-row">
+                <button type="button" id="previewBtn">Preview Excel</button>
+
+                <button type="button" class="btn-green" id="sendWalletBtn" disabled>
+                    Send Wallet Alerts
+                </button>
+            </div>
+
+            <div id="excelAlert" class="alert"></div>
+        </div>
+
+        <div>
+            <label>Telegram Message Preview</label>
+
+            <div class="preview-message" id="automaticPreview">Hi team,
+
+This wallet balance has already been reduced. Can we reopen this wallet?
+
+Wallet numbers will appear after preview.
+
+Thank you.</div>
+
+            <div class="template-note">
+                The bot sends one combined message per Telegram group.
+                If no agent replies within the configured time, the bot
+                automatically sends a follow-up.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- WALLET PREVIEW -->
+
+<div class="panel">
+    <div class="section-heading">
+        <h2>2. Wallet Preview</h2>
+        <span class="status info" id="previewStatus">No file loaded</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Wallet</th>
+                    <th>Telegram Group</th>
+                    <th>Balance</th>
+                    <th>Notification</th>
+                </tr>
+            </thead>
+
+            <tbody id="previewBody">
+                <tr>
+                    <td colspan="4" class="empty">
+                        Upload an Excel file to view wallet details.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- WALLET SEND REPORT HISTORY -->
+<div class="panel" id="walletSendReportPanel">
+    <div class="section-heading">
+        <h2>3. Wallet Sending Reports & History</h2>
+        <button type="button" class="btn-gray" id="refreshWalletReportsBtn">Refresh Reports</button>
+    </div>
+    <div id="walletLatestReport" class="alert" style="display:none;white-space:pre-wrap"></div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Report ID</th><th>Excel File</th><th>Date</th><th>Sent</th><th>Failed</th><th>Skipped</th><th>Action</th></tr></thead>
+            <tbody id="walletReportHistoryBody"><tr><td colspan="7" class="empty">No sending reports yet.</td></tr></tbody>
+        </table>
+    </div>
+    <pre id="walletReportDetails" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto;display:none"></pre>
+</div>
+
+<!-- FOLLOW-UP TRACKER -->
+
+<div class="panel">
+    <div class="section-heading">
+        <h2>3. Telegram Message & Follow-up Tracker</h2>
+
+        <div class="tracker-actions">
+            <button type="button" class="btn-gray" id="refreshTrackerBtn">
+                Refresh Tracker
+            </button>
+            <button type="button" class="btn-orange" id="clearTrackerBtn">
+                Delete All Tracker Data
+            </button>
+
+            <button type="button" class="btn-orange" id="dueFilterBtn">
+                Show Due Follow-ups
+            </button>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-label">Messages Sent</div>
+            <div class="stat-value blue" id="trackerSent">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">Pending Follow-ups</div>
+            <div class="stat-value orange" id="trackerPending">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">Follow-ups Due</div>
+            <div class="stat-value red" id="trackerDue">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">Agent Replies</div>
+            <div class="stat-value green" id="trackerReplied">0</div>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>Search Wallet / Telegram Group</label>
+        <input type="text" id="trackerSearch" placeholder="Search wallet number or group...">
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Wallets</th>
+                    <th>Telegram Group</th>
+                    <th>Sent Time</th>
+                    <th>Follow-up Due</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="trackerBody">
+                <tr>
+                    <td colspan="6" class="empty">Loading tracker...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="trackerAlert" class="alert"></div>
+</div>
+
+<!-- MANUAL BROADCAST -->
+
+<div class="panel">
+    <h2>4. Manual Telegram Broadcast</h2>
+
+    <div class="grid">
+        <div>
+            <div class="field">
+                <label>Message</label>
+
+                <textarea
+                    id="broadcastMessage"
+                    maxlength="4096"
+                    placeholder="Type your Telegram message here..."></textarea>
+
+                <div class="char-count">
+                    <span id="charCount">0</span> / 4096
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="button" class="btn-gray" id="selectAllBtn">Select All</button>
+                <button type="button" class="btn-gray" id="clearGroupsBtn">Clear</button>
+                <button type="button" class="btn-green" id="broadcastBtn">Send Broadcast</button>
+            </div>
+
+            <div id="broadcastAlert" class="alert"></div>
+        </div>
+
+        <div>
+            <div class="field">
+                <label>Search Telegram Groups</label>
+                <input id="groupSearch" type="text" placeholder="Search groups...">
+            </div>
+
+            <div class="group-list" id="groupList">
+                <div class="empty">Loading groups...</div>
+            </div>
+
+            <div class="template-note" id="groupCount">0 groups configured</div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- WALLET-AWARE MANUAL TELEGRAM SENDING -->
+<div class="panel">
+    <h2>5. Manual Telegram Sending by Wallet Group</h2>
+    <p>Write your message and paste wallet IDs below or in the same box. The system detects each wallet prefix, finds its Telegram group, and sends a separate message to each group.</p>
+    <div class="field">
+        <label for="walletManualMessage">Message and wallet IDs</label>
+        <textarea id="walletManualMessage" rows="8" maxlength="20000"
+            placeholder="hi team this wallet have any issue can we re open&#10;RACHANA-NG-154&#10;RACHANA-NG-622&#10;BETA-BK-098"></textarea>
+        <div class="template-note">Wallet IDs must follow the format PREFIX-BANK-NUMBER, for example RACHANA-NG-154.</div>
+    </div>
+    <div class="button-row">
+        <button type="button" class="btn-green" id="walletManualSendBtn">Identify Groups &amp; Send</button>
+        <span class="template-note" id="walletManualStatus" aria-live="polite"></span>
+    </div>
+    <div id="walletManualAlert" class="alert"></div>
+    <div id="walletManualResults" class="template-note"></div>
+</div>
+\n</div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   CONFIGURATION AND STATE
+========================================================= */
+
+const API_BASE = '/wallet-reopen';
+const api = path => `${API_BASE}${path}`;
+
+const $ = id => document.getElementById(id);
+
+let currentPreview = null;
+let groups = [];
+let selectedGroups = new Set();
+let trackerRecords = [];
+
+let trackerFilterDue = false;
+let trackerLoading = false;
+let previewLoading = false;
+let sendingWalletAlerts = false;
+let sendingBroadcast = false;
+
+let trackerRequestNumber = 0;
+let previewRequestNumber = 0;
+
+/* =========================================================
+   API HELPERS
+========================================================= */
+
+async function requestJSON(url, options = {}) {
+    let response;
+
+    try {
+        response = await fetch(url, options);
+    } catch (error) {
+        throw new Error(
+            'Cannot connect to the server. Check whether the root FastAPI server is running.'
+        );
+    }
+
+    const responseText = await response.text();
+
+    let data = {};
+
+    try {
+        data = responseText ? JSON.parse(responseText) : {};
+    } catch {
+        throw new Error(
+            `The server returned an invalid response (${response.status}).`
+        );
+    }
+
+    if (!response.ok) {
+        const detail = data.detail || data.message || data.error;
+
+        throw new Error(
+            typeof detail === 'string'
+                ? detail
+                : JSON.stringify(detail || `Request failed (${response.status}).`)
+        );
+    }
+
+    if (data && data.ok === false) {
+        throw new Error(
+            data.error ||
+            data.message ||
+            'The request failed.'
+        );
+    }
+
+    return data;
+}
+
+
+function showAlert(id, message, type = 'info') {
+    const element = $(id);
+    element.className = `alert show ${type}`;
+    element.textContent = String(message ?? '');
+}
+
+
+function hideAlert(id) {
+    const element = $(id);
+    element.className = 'alert';
+    element.textContent = '';
+}
+
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+
+function formatMoney(value) {
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+        return escapeHtml(value ?? '-');
+    }
+
+    return number.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+
+function formatDate(value) {
+    if (!value) return '-';
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return escapeHtml(value);
+    }
+
+    return date.toLocaleString();
+}
+
+
+function normalizeStatus(value) {
+    return String(value || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[\s-]+/g, '_');
+}
+
+
+/*
+   Supports both database status codes and display labels.
+   Examples:
+   pending
+   Follow-up Due
+   Follow-up Sent
+   Agent Replied
+   Completed
+*/
+
+function getRecordStatus(record) {
+    return normalizeStatus(
+        record.status_code ||
+        record.state ||
+        record.status ||
+        'pending'
+    );
+}
+
+
+function isPendingStatus(status) {
+    return [
+        'pending',
+        'followup_due',
+        'follow_up_due',
+        'waiting'
+    ].includes(normalizeStatus(status));
+}
+
+
+function isDueStatus(status) {
+    return [
+        'followup_due',
+        'follow_up_due'
+    ].includes(normalizeStatus(status));
+}
+
+
+function getStatusLabel(status, due = false) {
+    if (due) return 'Follow-up Due';
+
+    const labels = {
+        pending: 'Pending',
+        waiting: 'Pending',
+        followup_due: 'Follow-up Due',
+        follow_up_due: 'Follow-up Due',
+        sending: 'Sending Follow-up',
+        followup_sent: 'Follow-up Sent',
+        follow_up_sent: 'Follow-up Sent',
+        replied: 'Agent Replied',
+        agent_replied: 'Agent Replied',
+        completed: 'Completed',
+        followup_failed: 'Follow-up Failed',
+        failed: 'Failed'
+    };
+
+    return labels[normalizeStatus(status)] ||
+        String(status || 'Unknown');
+}
+
+
+function getStatusClass(status, due = false) {
+    if (due) return 'danger';
+
+    const value = normalizeStatus(status);
+
+    if (
+        value === 'completed' ||
+        value === 'replied' ||
+        value === 'agent_replied'
+    ) {
+        return 'success';
+    }
+
+    if (
+        value === 'failed' ||
+        value === 'followup_failed'
+    ) {
+        return 'danger';
+    }
+
+    if (isPendingStatus(value)) return 'warning';
+
+    if (value === 'sending') return 'purple';
+
+    if (
+        value === 'followup_sent' ||
+        value === 'follow_up_sent'
+    ) {
+        return 'info';
+    }
+
+    return 'info';
+}
+
+
+function getRecordWallets(record) {
+    if (Array.isArray(record.wallets)) {
+        return record.wallets.join(', ');
+    }
+
+    if (Array.isArray(record.wallet_numbers)) {
+        return record.wallet_numbers.join(', ');
+    }
+
+    if (Array.isArray(record.accounts)) {
+        return record.accounts.join(', ');
+    }
+
+    return String(
+        record.wallet ||
+        record.wallet_number ||
+        record.accounts ||
+        record.wallets ||
+        '-'
+    );
+}
+
+
+function getRecordGroup(record) {
+    return String(
+        record.telegram_group ||
+        record.group ||
+        record.group_name ||
+        '-'
+    );
+}
+
+
+function getRecordDueDate(record) {
+    return (
+        record.followup_due_at ||
+        record.follow_up_due_at ||
+        record.due_at ||
+        null
+    );
+}
+
+
+function isRecordDue(record) {
+    const status = getRecordStatus(record);
+
+    if (!isPendingStatus(status)) return false;
+
+    const dueValue = getRecordDueDate(record);
+
+    if (!dueValue) {
+        return isDueStatus(status);
+    }
+
+    const dueTime = new Date(dueValue).getTime();
+
+    return Number.isFinite(dueTime) &&
+        dueTime <= Date.now();
+}
+
+
+function canCompleteRecord(record) {
+    const status = getRecordStatus(record);
+
+    return ![
+        'completed',
+        'replied',
+        'agent_replied',
+        'sending'
+    ].includes(status);
+}
+
+
+/* =========================================================
+   PREVIEW STATE
+========================================================= */
+
+function invalidatePreview() {
+    currentPreview = null;
+
+    $('sendWalletBtn').disabled = true;
+    $('previewStatus').textContent = 'Preview required';
+
+    $('previewBody').innerHTML = `
+        <tr>
+            <td colspan="4" class="empty">
+                Please preview the updated Excel file.
+            </td>
+        </tr>
+    `;
+
+    $('automaticPreview').textContent =
+        'Preview an Excel file to display wallet numbers here.';
+
+    $('totalAccounts').textContent = '0';
+    $('belowThreshold').textContent = '0';
+    $('newNotifications').textContent = '0';
+}
+
+
+/* =========================================================
+   SERVER HEALTH
+========================================================= */
+
+async function checkHealth() {
+    try {
+        const data = await requestJSON(api('/api/health'));
+
+        $('serverDot').className = 'dot online';
+        $('serverStatus').textContent = 'Server online';
+
+        /*
+           Accepts different health response formats.
+           Telegram configuration and Telegram polling status
+           are not necessarily the same thing.
+        */
+
+        const telegramConfigured =
+            data.telegram_configured ??
+            data.telegram?.configured ??
+            data.telegram?.token_configured ??
+            data.telegram?.configured_token ??
+            data.telegram_ready ??
+            false;
+
+        const telegramRunning =
+            data.telegram?.running ??
+            data.telegram_running ??
+            null;
+
+        if (!telegramConfigured) {
+            $('telegramStatus').textContent = 'Telegram not configured';
+            $('telegramStatus').className = 'status danger';
+        } else if (telegramRunning === false) {
+            $('telegramStatus').textContent = 'Telegram configured';
+            $('telegramStatus').className = 'status warning';
+        } else {
+            $('telegramStatus').textContent = 'Telegram configured';
+            $('telegramStatus').className = 'status success';
+        }
+
+    } catch (error) {
+        $('serverDot').className = 'dot offline';
+        $('serverStatus').textContent = 'Server offline';
+        $('telegramStatus').textContent = 'Connection unavailable';
+        $('telegramStatus').className = 'status danger';
+    }
+}
+
+
+/* =========================================================
+   TELEGRAM GROUPS
+========================================================= */
+
+async function loadGroups() {
+    try {
+        const data = await requestJSON(api('/api/groups'));
+
+        /*
+           Supports:
+           { groups: ["Group A", "Group B"] }
+           { groups: [{name: "Group A"}] }
+           { items: [...] }
+           [...]
+        */
+
+        const returnedGroups = Array.isArray(data)
+            ? data
+            : Array.isArray(data.groups)
+                ? data.groups
+                : Array.isArray(data.items)
+                    ? data.items
+                    : [];
+
+        groups = returnedGroups.map(item => {
+            if (typeof item === 'string') return item;
+
+            return (
+                item.name ||
+                item.group ||
+                item.group_name ||
+                item.telegram_group ||
+                ''
+            );
+        }).filter(Boolean);
+
+        groups = [...new Set(groups)];
+
+        selectedGroups = new Set(
+            [...selectedGroups].filter(group =>
+                groups.includes(group)
+            )
+        );
+
+        renderGroups();
+
+        $('groupCount').textContent =
+            `${groups.length} groups configured`;
+
+    } catch (error) {
+        $('groupList').innerHTML =
+            `<div class="empty">${escapeHtml(error.message)}</div>`;
+
+        showAlert('broadcastAlert', error.message, 'error');
+    }
+}
+
+
+function renderGroups() {
+    const search = $('groupSearch').value.trim().toLowerCase();
+
+    const filtered = groups.filter(group =>
+        String(group).toLowerCase().includes(search)
+    );
+
+    if (!filtered.length) {
+        $('groupList').innerHTML =
+            '<div class="empty">No groups found.</div>';
+        return;
+    }
+
+    $('groupList').innerHTML = filtered.map(group => `
+        <label class="group-item">
+            <input
+                type="checkbox"
+                data-group="${escapeHtml(group)}"
+                ${selectedGroups.has(group) ? 'checked' : ''}>
+
+            <span class="group-name">
+                ${escapeHtml(group)}
+            </span>
+        </label>
+    `).join('');
+}
+
+
+$('groupList').addEventListener('change', event => {
+    const input = event.target.closest('input[data-group]');
+
+    if (!input) return;
+
+    const group = input.dataset.group;
+
+    if (input.checked) {
+        selectedGroups.add(group);
+    } else {
+        selectedGroups.delete(group);
+    }
+});
+
+
+function selectAllGroups(checked) {
+    if (checked) {
+        groups.forEach(group => selectedGroups.add(group));
+    } else {
+        selectedGroups.clear();
+    }
+
+    renderGroups();
+}
+
+
+/* =========================================================
+   EXCEL FILE AND THRESHOLD CHANGE
+========================================================= */
+
+$('excelFile').addEventListener('change', () => {
+    invalidatePreview();
+    hideAlert('excelAlert');
+});
+
+
+$('threshold').addEventListener('input', () => {
+    invalidatePreview();
+    hideAlert('excelAlert');
+});
+
+
+/* =========================================================
+   EXCEL PREVIEW
+========================================================= */
+
+async function previewFile() {
+    if (previewLoading || sendingWalletAlerts) return;
+
+    hideAlert('excelAlert');
+
+    const file = $('excelFile').files[0];
+    const threshold = Number($('threshold').value);
+
+    if (!file) {
+        showAlert('excelAlert', 'Please select an Excel file first.', 'error');
+        return;
+    }
+
+    if (!Number.isFinite(threshold) || threshold < 0) {
+        showAlert('excelAlert', 'Enter a valid balance threshold.', 'error');
+        return;
+    }
+
+    invalidatePreview();
+
+    const form = new FormData();
+    form.append('file', file);
+    form.append('threshold', String(threshold));
+
+    const requestNumber = ++previewRequestNumber;
+
+    previewLoading = true;
+    $('previewBtn').disabled = true;
+    $('previewStatus').textContent = 'Processing...';
+
+    try {
+        const data = await requestJSON(
+            api('/api/preview'),
+            {
+                method: 'POST',
+                body: form
+            }
+        );
+
+        /*
+           Do not accept an outdated preview if the user
+           changed the file or threshold while processing.
+        */
+
+        if (requestNumber !== previewRequestNumber) return;
+
+        if (
+            $('excelFile').files[0] !== file ||
+            Number($('threshold').value) !== threshold
+        ) {
+            invalidatePreview();
+            showAlert(
+                'excelAlert',
+                'The file or threshold changed during preview. Please preview again.',
+                'error'
+            );
+            return;
+        }
+
+        currentPreview = { file, threshold };
+
+        $('totalAccounts').textContent =
+            data.total_accounts ?? 0;
+
+        $('belowThreshold').textContent =
+            data.below_threshold ?? 0;
+
+        $('newNotifications').textContent =
+            data.new_notifications ?? 0;
+
+        $('previewStatus').textContent = 'Preview ready';
+
+        renderPreview(data);
+        renderAutomaticMessage(data);
+
+        $('sendWalletBtn').disabled =
+            Number(data.new_notifications || 0) <= 0;
+
+        let message = 'Excel preview completed successfully.';
+
+        if (
+            Array.isArray(data.unmapped_groups) &&
+            data.unmapped_groups.length
+        ) {
+            message +=
+                '\nGroups without Telegram mapping: ' +
+                data.unmapped_groups.join(', ');
+        }
+
+        if (Number(data.invalid_rows || 0) > 0) {
+            message += `\nInvalid rows: ${data.invalid_rows}`;
+        }
+
+        if (Number(data.new_notifications || 0) <= 0) {
+            message += '\nNo qualifying wallets are ready to send.';
+        }
+
+        showAlert('excelAlert', message, 'success');
+
+    } catch (error) {
+        if (requestNumber !== previewRequestNumber) return;
+
+        currentPreview = null;
+        $('sendWalletBtn').disabled = true;
+        $('previewStatus').textContent = 'Preview failed';
+
+        showAlert('excelAlert', error.message, 'error');
+
+    } finally {
+        if (requestNumber === previewRequestNumber) {
+            previewLoading = false;
+            $('previewBtn').disabled = false;
+        }
+    }
+}
+
+
+function isCandidateMapped(row, unmappedGroups) {
+    if (typeof row.mapped === 'boolean') {
+        return row.mapped;
+    }
+
+    const group =
+        row.telegram_group ||
+        row.group ||
+        row.group_name ||
+        '';
+
+    return !unmappedGroups.has(group);
+}
+
+
+function renderPreview(data) {
+    const candidates = Array.isArray(data.candidates)
+        ? data.candidates
+        : [];
+
+    const unmappedGroups = new Set(
+        data.unmapped_groups || []
+    );
+
+    if (!candidates.length) {
+        $('previewBody').innerHTML = `
+            <tr>
+                <td colspan="4" class="empty">
+                    No new wallet notifications found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    $('previewBody').innerHTML = candidates.map(row => {
+        const wallet =
+            row.wallet ||
+            row.account ||
+            row.wallet_number ||
+            '-';
+
+        const group =
+            row.telegram_group ||
+            row.group ||
+            row.group_name ||
+            '-';
+
+        const balance = row.balance == null ? 'Invalid Excel data' : formatMoney(row.balance);
+
+        const mapped = isCandidateMapped(row, unmappedGroups);
+
+        return `
+            <tr>
+                <td><strong>${escapeHtml(wallet)}</strong></td>
+                <td>${escapeHtml(group)}</td>
+                <td>${escapeHtml(String(balance))}</td>
+                <td>
+                    <span class="status ${mapped ? 'success' : 'danger'}">
+                        ${row.invalid ? (mapped ? 'Invalid row - will send' : 'Invalid row - missing mapping') : (mapped ? 'Ready' : 'Missing mapping')}
+                    </span>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+
+function renderAutomaticMessage(data) {
+    const candidates = Array.isArray(data.candidates)
+        ? data.candidates
+        : [];
+
+    const unmappedGroups = new Set(
+        data.unmapped_groups || []
+    );
+
+    /*
+       Show only mapped candidates in the Telegram message
+       preview because unmapped groups cannot receive alerts.
+    */
+
+    const mappedCandidates = candidates.filter(row =>
+        isCandidateMapped(row, unmappedGroups)
+    );
+
+    const walletNames = mappedCandidates.map(row =>
+        row.wallet ||
+        row.account ||
+        row.wallet_number ||
+        ''
+    ).filter(Boolean);
+
+    $('automaticPreview').textContent =
+        `Hi team,\n\n` +
+        `This wallet balance has already been reduced. Can we reopen this wallet?\n\n` +
+        `${walletNames.length
+            ? walletNames.join('\n')
+            : 'No mapped wallet notifications found.'}\n\n` +
+        `Thank you.`;
+}
+
+
+/* =========================================================
+   SEND EXCEL WALLET ALERTS
+========================================================= */
+
+async function sendWalletAlerts() {
+    if (
+        !currentPreview ||
+        previewLoading ||
+        sendingWalletAlerts
+    ) {
+        showAlert(
+            'excelAlert',
+            'Please preview an Excel file first.',
+            'error'
+        );
+        return;
+    }
+
+    const selectedFile = $('excelFile').files[0];
+    const selectedThreshold = Number($('threshold').value);
+
+    if (
+        !selectedFile ||
+        selectedFile !== currentPreview.file ||
+        selectedThreshold !== currentPreview.threshold
+    ) {
+        invalidatePreview();
+
+        showAlert(
+            'excelAlert',
+            'The Excel file or threshold changed. Please preview again.',
+            'error'
+        );
+        return;
+    }
+
+    const minutes = Number($('followupMinutes').value);
+
+    if (
+        !Number.isInteger(minutes) ||
+        minutes < 1 ||
+        minutes > 10080
+    ) {
+        showAlert(
+            'excelAlert',
+            'Follow-up delay must be between 1 and 10080 minutes.',
+            'error'
+        );
+        return;
+    }
+
+    const candidatesCount =
+        Number($('newNotifications').textContent);
+
+    if (candidatesCount <= 0) {
+        showAlert(
+            'excelAlert',
+            'There are no qualifying wallets ready to send.',
+            'error'
+        );
+        return;
+    }
+
+    if (!confirm(
+        `Send wallet alerts to Telegram groups?\n\n` +
+        `Qualifying wallets: ${candidatesCount}\n` +
+        `Automatic follow-up: ${minutes} minutes`
+    )) {
+        return;
+    }
+
+    const form = new FormData();
+    form.append('file', currentPreview.file);
+    form.append('threshold', String(currentPreview.threshold));
+    form.append('followup_minutes', String(minutes));
+
+    sendingWalletAlerts = true;
+
+    $('sendWalletBtn').disabled = true;
+    $('previewBtn').disabled = true;
+
+    try {
+        const data = await requestJSON(
+            api('/api/send'),
+            {
+                method: 'POST',
+                body: form
+            }
+        );
+
+        const sentCount = data.sent_count ?? 0;
+        const sentGroupCount = data.sent_group_count ?? 0;
+        const failedCount = data.failed_count ?? 0;
+        const skippedCount = data.skipped_count ?? 0;
+
+        let message =
+            `WALLET REOPEN DELIVERY REPORT\n` +
+            `Excel file: ${data.file_name || selectedFile.name}\n` +
+            `Telegram mapping file: ${data.group_mapping_file || "group_chat_ids.json"}\n\n` +
+            `Sent wallets: ${sentCount}\n` +
+            `Sent groups: ${sentGroupCount}\n` +
+            `Failed: ${failedCount}\n` +
+            `Skipped: ${skippedCount}\n` +
+            `Invalid Excel rows: ${(data.invalid_row_details || []).length}\n` +
+            `Follow-up delay: ${data.followup_minutes ?? minutes} minutes\n` +
+            `Website report ID: ${data.report_id || 'Not saved'}`;
+        if (Array.isArray(data.invalid_row_results) && data.invalid_row_results.length) {
+            message += '\n\nINVALID EXCEL ROW DELIVERY STATUS:\n' + data.invalid_row_results.map(item =>
+                `Row ${item.excel_row} | ${item.account} | ${item.status} | Group: ${item.telegram_group} | Chat ID: ${item.chat_id || 'N/A'} | ${item.reason || ''}`
+            ).join('\n');
+        }
+        if (Array.isArray(data.sent) && data.sent.length) {
+            message += '\n\nSENT GROUPS / WALLETS:\n' +
+                data.sent.map(item =>
+                    `${item.telegram_group} (Chat ID: ${item.chat_id || 'N/A'}) | ${item.wallet} | Telegram Message ID: ${item.telegram_message_id || 'N/A'}` +
+                    (item.message ? `\nTelegram message: ${item.message}` : '')
+                ).join('\n');
+        }
+        message += `\nInvalid rows sent to Telegram: ${data.invalid_sent_count ?? 0}`;
+        if (Array.isArray(data.invalid_sent) && data.invalid_sent.length) {
+            message += '\n\nINVALID ROWS SENT BY GROUP:\n' + data.invalid_sent.map(item =>
+                `${item.telegram_group} (Chat ID: ${item.chat_id}) | Rows: ${(item.rows || []).join(', ')} | Accounts: ${(item.wallets || []).join(', ')} | Message ID: ${item.message_id || 'N/A'}`
+            ).join('\n');
+        }
+        if (Array.isArray(data.invalid_row_details) && data.invalid_row_details.length) {
+            message += '\n\nINVALID EXCEL ROWS:\n' +
+                data.invalid_row_details.map(item =>
+                    `Row ${item.row}: ${item.reason} | ${Array.isArray(item.values) ? item.values.join(' | ') : ''}`
+                ).join('\n');
+        }
+
+        if (Array.isArray(data.failed) && data.failed.length) {
+            message += '\n\nFailed:\n';
+
+            message += data.failed.map(item =>
+                `${item.telegram_group || item.group || 'Group'} (Chat ID: ${item.chat_id || 'N/A'}) | Accounts: ${(item.wallets || []).join(', ') || 'Not identified'} | ` +
+                `${item.reason || 'Unknown error'}`
+            ).join('\n');
+        }
+
+        if (Array.isArray(data.skipped) && data.skipped.length) {
+            message += '\n\nSkipped:\n';
+
+            message += data.skipped.map(item =>
+                `${item.wallet || item.account || 'Wallet'} ` +
+                `(${item.telegram_group || item.group || 'Group'} | Chat ID: ${item.chat_id || 'N/A'}): ` +
+                `${item.reason || 'Skipped'}`
+            ).join('\n');
+        }
+
+        showAlert(
+            'excelAlert',
+            message,
+            failedCount > 0 ? 'error' : 'success'
+        );
+
+        await loadTracker();
+        await loadWalletSendReports();
+
+    } catch (error) {
+        showAlert(
+            'excelAlert',
+            error.message +
+            '\n\nIf the request timed out, check Telegram and the tracker before trying again.',
+            'error'
+        );
+
+    } finally {
+        sendingWalletAlerts = false;
+        $('previewBtn').disabled = false;
+        $('sendWalletBtn').disabled = true;
+    }
+
+    /*
+       Refresh preview after sending so old notifications
+       are not left marked as ready.
+    */
+
+    await previewFile();
+}
+
+
+/* =========================================================
+   WALLET SEND REPORT HISTORY
+========================================================= */
+function walletReportText(report) {
+    const lines = [
+        `WALLET REOPEN DELIVERY REPORT #${report.report_id || ''}`,
+        `Excel file: ${report.file_name || 'Unknown'}`,
+        `Accounts/rows reviewed: ${report.total_excel_rows_reviewed ?? 'N/A'}`,
+        `SENT: ${report.sent_count ?? 0} | FAILED: ${report.failed_count ?? 0} | SKIPPED: ${report.skipped_count ?? 0}`,
+        `Invalid Excel rows: ${report.invalid_rows ?? 0}`,
+        `Missing group mappings: ${(report.missing_group_mappings || []).join(', ') || 'None'}`,
+        '', 'EVERY ACCOUNT / ROW STATUS:',
+        ...(report.account_results || []).map(x => `${x.account || 'Unknown account'} | ${x.status} | Excel row ${x.excel_row ?? 'N/A'} | ${x.telegram_group || 'Unknown group'} | Chat ID ${x.chat_id || 'N/A'} | ${x.reason || ''}`),
+        '', 'SENT ACCOUNTS:',
+        ...(report.sent || []).map(x => `${x.wallet} | SENT | ${x.telegram_group} | Chat ID ${x.chat_id} | Message ${x.telegram_message_id}`),
+        '', 'FAILED:',
+        ...(report.failed || []).map(x => `${(x.wallets || []).join(', ')} | FAILED | ${x.telegram_group} | Chat ID ${x.chat_id || 'N/A'} | ${x.reason}`),
+        '', 'SKIPPED:',
+        ...(report.skipped || []).map(x => `${x.wallet || 'Unknown account'} | SKIPPED | ${x.telegram_group || 'Unknown group'} | Chat ID ${x.chat_id || 'N/A'} | ${x.reason}`),
+        '', 'INVALID EXCEL ROWS:',
+        ...(report.invalid_row_results || []).map(x => `Excel row ${x.excel_row} | ${x.account} | ${x.status} | ${x.telegram_group} | Chat ID ${x.chat_id || 'N/A'} | ${x.reason || ''}`),
+        '', 'RAW INVALID ROW DETAILS:',
+        ...(report.invalid_row_details || []).map(x => `Row ${x.row} | Group ${x.group || 'Missing'} | Account ${x.wallet || 'Missing'} | ${x.reason} | ${(x.values || []).join(' | ')}`)
+    ];
+    return lines.join('\n');
+}
+async function loadWalletSendReports() {
+    const body = $('walletReportHistoryBody');
+    if (!body) return;
+    try {
+        const data = await requestJSON(api('/api/send-reports'));
+        const history = data.history || [];
+        body.innerHTML = history.length ? history.map(item => {
+            const r = item.report || {};
+            return `<tr><td>#${item.report_id}</td><td>${escapeHtml(item.file_name || '')}</td><td>${escapeHtml(item.created_at || '')}</td><td>${r.sent_count ?? 0}</td><td>${r.failed_count ?? 0}</td><td>${r.skipped_count ?? 0}</td><td><button type="button" class="btn-gray" data-wallet-report="${item.report_id}">View report</button> <button type="button" class="btn-red" data-delete-wallet-report="${item.report_id}">Delete</button></td></tr>`;
+        }).join('') : '<tr><td colspan="7" class="empty">No sending reports yet.</td></tr>';
+        body.querySelectorAll('[data-delete-wallet-report]').forEach(button => button.addEventListener('click', async () => {
+            const id = Number(button.dataset.deleteWalletReport);
+            if (!Number.isInteger(id) || id <= 0 || !confirm('Permanently delete this entire delivery report?')) return;
+            try {
+                await requestJSON(api('/api/send-reports/' + id), { method: 'DELETE' });
+                if ($('walletReportDetails').dataset.reportId === String(id)) {
+                    $('walletReportDetails').textContent = '';
+                    $('walletReportDetails').style.display = 'none';
+                    delete $('walletReportDetails').dataset.reportId;
+                }
+                await loadWalletSendReports();
+            } catch (error) {
+                alert('Could not delete report: ' + error.message);
+            }
+        }));
+        body.querySelectorAll('[data-wallet-report]').forEach(button => button.addEventListener('click', async () => {
+            const report = await requestJSON(api('/api/send-reports/' + button.dataset.walletReport));
+            const details = $('walletReportDetails');
+            details.textContent = walletReportText(report);
+            details.dataset.reportId = String(report.report_id || button.dataset.walletReport);
+            details.style.display = 'block';
+            details.scrollIntoView({behavior:'smooth',block:'nearest'});
+        }));
+    } catch (error) {
+        body.innerHTML = `<tr><td colspan="7" class="empty">Could not load report history: ${escapeHtml(error.message)}</td></tr>`;
+    }
+}
+const refreshWalletReportsButton = $('refreshWalletReportsBtn');
+if (refreshWalletReportsButton) refreshWalletReportsButton.addEventListener('click', loadWalletSendReports);
+
+/* =========================================================
+   FOLLOW-UP TRACKER
+========================================================= */
+
+async function loadTracker() {
+    if (trackerLoading) return;
+
+    trackerLoading = true;
+
+    const requestNumber = ++trackerRequestNumber;
+
+    try {
+        const data = await requestJSON(
+            api('/api/reopen/tracker')
+        );
+
+        if (requestNumber !== trackerRequestNumber) return;
+
+        trackerRecords = Array.isArray(data.records)
+            ? data.records
+            : [];
+
+        updateTrackerStatistics(data);
+        filterTracker();
+
+        hideAlert('trackerAlert');
+
+    } catch (error) {
+        $('trackerBody').innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    ${escapeHtml(error.message)}
+                </td>
+            </tr>
+        `;
+
+        showAlert('trackerAlert', error.message, 'error');
+
+    } finally {
+        trackerLoading = false;
+    }
+}
+
+
+function updateTrackerStatistics(data = {}) {
+    const pending = trackerRecords.filter(record =>
+        isPendingStatus(getRecordStatus(record))
+    ).length;
+
+    const due = trackerRecords.filter(isRecordDue).length;
+
+    const replied = trackerRecords.filter(record =>
+        ['replied', 'agent_replied'].includes(
+            getRecordStatus(record)
+        )
+    ).length;
+
+    /*
+       Use backend total when available because the backend
+       may return a limited number of tracker records.
+    */
+
+    $('trackerSent').textContent =
+        data.total ?? trackerRecords.length;
+
+    $('trackerPending').textContent = pending;
+    $('trackerDue').textContent = due;
+    $('trackerReplied').textContent = replied;
+    $('followupsDue').textContent = due;
+}
+
+
+function filterTracker() {
+    const search =
+        $('trackerSearch').value.trim().toLowerCase();
+
+    let records = trackerRecords.filter(record => {
+        const wallets = getRecordWallets(record);
+        const group = getRecordGroup(record);
+
+        return `${wallets} ${group}`
+            .toLowerCase()
+            .includes(search);
+    });
+
+    if (trackerFilterDue) {
+        records = records.filter(isRecordDue);
+    }
+
+    renderTracker(records);
+}
+
+
+function renderTracker(records) {
+    if (!records.length) {
+        $('trackerBody').innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    No tracker records found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    $('trackerBody').innerHTML = records.map(record => {
+        const id = Number(record.id);
+        const status = getRecordStatus(record);
+        const due = isRecordDue(record);
+
+        const label = getStatusLabel(status, due);
+        const cssClass = getStatusClass(status, due);
+
+        const wallets = getRecordWallets(record);
+        const group = getRecordGroup(record);
+
+        const sentAt =
+            record.sent_at ||
+            record.created_at ||
+            record.created ||
+            null;
+
+        const dueAt = getRecordDueDate(record);
+
+        const canComplete =
+            Number.isInteger(id) &&
+            id > 0 &&
+            canCompleteRecord(record);
+
+        const action = `
+            ${canComplete ? `<button type="button" class="btn-green complete-btn" data-id="${id}">Mark Completed</button>` : ''}
+            <button type="button" class="btn-red delete-tracker-btn" data-id="${id}">Delete</button>
+        `;
+
+        return `
+            <tr>
+                <td>${escapeHtml(wallets)}</td>
+                <td>${escapeHtml(group)}</td>
+                <td>${formatDate(sentAt)}</td>
+                <td>${formatDate(dueAt)}</td>
+                <td>
+                    <span class="status ${cssClass}">
+                        ${escapeHtml(label)}
+                    </span>
+                </td>
+                <td>${action}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+
+function showDueFollowups() {
+    trackerFilterDue = !trackerFilterDue;
+
+    $('dueFilterBtn').textContent = trackerFilterDue
+        ? 'Show All Follow-ups'
+        : 'Show Due Follow-ups';
+
+    $('trackerSearch').value = '';
+
+    filterTracker();
+}
+
+
+async function completeFollowup(id) {
+    if (!Number.isInteger(id) || id <= 0) return;
+
+    if (!confirm('Mark this follow-up as completed?')) {
+        return;
+    }
+
+    try {
+        await requestJSON(
+            api(`/api/reopen/tracker/${id}/complete`),
+            { method: 'POST' }
+        );
+
+        showAlert(
+            'trackerAlert',
+            'Tracker marked as completed.',
+            'success'
+        );
+
+        await loadTracker();
+
+    } catch (error) {
+        showAlert('trackerAlert', error.message, 'error');
+    }
+}
+
+
+$('trackerBody').addEventListener('click', event => {
+    const deleteButton = event.target.closest('.delete-tracker-btn');
+    if (deleteButton) {
+        const id = Number(deleteButton.dataset.id);
+        if (!Number.isInteger(id) || id <= 0 || !confirm('Permanently delete this tracker entry?')) return;
+        requestJSON(api(`/api/reopen/tracker/${id}`), { method: 'DELETE' })
+            .then(() => loadTracker())
+            .catch(error => showAlert('trackerAlert', error.message, 'error'));
+        return;
+    }
+    const button = event.target.closest('.complete-btn');
+    if (!button) return;
+    completeFollowup(Number(button.dataset.id));
+});
+
+$('clearTrackerBtn').addEventListener('click', async () => {
+    if (!confirm('Permanently delete ALL Telegram message and follow-up tracker data? This cannot be undone.')) return;
+    try {
+        await requestJSON(api('/api/reopen/tracker'), { method: 'DELETE' });
+        trackerRecords = [];
+        updateTrackerStatistics({ total: 0 });
+        filterTracker();
+        showAlert('trackerAlert', 'All tracker data has been permanently deleted.', 'success');
+    } catch (error) {
+        showAlert('trackerAlert', error.message, 'error');
+    }
+});
+
+
+/* =========================================================
+   MANUAL TELEGRAM BROADCAST
+========================================================= */
+
+$('broadcastMessage').addEventListener('input', () => {
+    $('charCount').textContent =
+        $('broadcastMessage').value.length;
+});
+
+
+async function sendBroadcast() {
+    if (sendingBroadcast) return;
+
+    hideAlert('broadcastAlert');
+
+    const message = $('broadcastMessage').value.trim();
+
+    if (!message) {
+        showAlert('broadcastAlert', 'Please enter a message.', 'error');
+        return;
+    }
+
+    if (message.length > 4096) {
+        showAlert(
+            'broadcastAlert',
+            'Telegram messages cannot exceed 4096 characters.',
+            'error'
+        );
+        return;
+    }
+
+    if (!selectedGroups.size) {
+        showAlert(
+            'broadcastAlert',
+            'Please select at least one Telegram group.',
+            'error'
+        );
+        return;
+    }
+
+    const groupsToSend = [...selectedGroups];
+
+    if (!confirm(
+        `Send this message to ${groupsToSend.length} selected groups?`
+    )) {
+        return;
+    }
+
+    sendingBroadcast = true;
+    $('broadcastBtn').disabled = true;
+
+    try {
+        const data = await requestJSON(
+            api('/api/broadcast'),
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message,
+                    groups: groupsToSend
+                })
+            }
+        );
+
+        let output =
+            `Broadcast completed.\n\n` +
+            `Selected groups: ${data.selected_group_count ?? groupsToSend.length}\n` +
+            `Destinations: ${data.destination_count ?? '-'}\n` +
+            `Sent: ${data.sent_count ?? 0}\n` +
+            `Failed: ${data.failed_count ?? 0}`;
+
+        if (Array.isArray(data.failed) && data.failed.length) {
+            output += '\n\nFailed:\n';
+
+            output += data.failed.map(item => {
+                const failedGroups = item.groups || [item.telegram_group || item.group || 'Group'];
+                return `${failedGroups.join(', ')} (Chat ID: ${item.chat_id || 'N/A'}): ${item.reason || 'Unknown error'}`;
+            }).join('\n');
+        }
+        if (Array.isArray(data.sent) && data.sent.length) {
+            output += '\n\nSENT DETAILS:\n' + data.sent.map(item =>
+                `${(item.groups || []).join(', ')} (Chat ID: ${item.chat_id || 'N/A'})`
+            ).join('\n');
+        }
+
+        showAlert(
+            'broadcastAlert',
+            output,
+            Number(data.failed_count || 0) > 0
+                ? 'error'
+                : 'success'
+        );
+
+    } catch (error) {
+        showAlert(
+            'broadcastAlert',
+            error.message +
+            '\n\nIf the request timed out, check Telegram before sending the broadcast again.',
+            'error'
+        );
+
+    } finally {
+        sendingBroadcast = false;
+        $('broadcastBtn').disabled = false;
+    }
+}
+
+
+/* =========================================================
+   EVENT LISTENERS
+========================================================= */
+
+$('previewBtn').addEventListener('click', previewFile);
+
+/* WALLET-AWARE MANUAL TELEGRAM SENDING */
+$('walletManualSendBtn').addEventListener('click', async () => {
+    const button = $('walletManualSendBtn');
+    const status = $('walletManualStatus');
+    const alertBox = $('walletManualAlert');
+    const resultsBox = $('walletManualResults');
+    const message = $('walletManualMessage').value.trim();
+
+    alertBox.className = 'alert';
+    alertBox.textContent = '';
+    resultsBox.textContent = '';
+
+    if (!message) {
+        alertBox.className = 'alert error';
+        alertBox.textContent = 'Please enter a message and wallet IDs.';
+        return;
+    }
+
+    if (!confirm('Identify each wallet group and send a separate Telegram message to every matching group?')) {
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent = 'Identifying wallet groups and sending…';
+
+    try {
+        const response = await fetch(`${API_BASE}/api/broadcast-wallets`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message })
+        });
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            const detail = data.detail;
+            if (detail && typeof detail === 'object') {
+                const missing = (detail.unmapped || [])
+                    .map(item => `${item.wallet} (${item.group})`)
+                    .join(', ');
+                throw new Error((detail.message || 'Some groups are not configured.') +
+                    (missing ? ` Missing mappings: ${missing}` : ''));
+            }
+            throw new Error(typeof detail === 'string' ? detail : 'Telegram sending failed.');
+        }
+
+        const sentLines = (data.sent || []).map(item =>
+            `${(item.groups || []).join(', ')} (Chat ID: ${item.chat_id || 'N/A'}) | Wallets: ${(item.wallets || []).join(', ')} | Message ID: ${item.message_id || 'N/A'} | SENT`
+        );
+        const failedLines = (data.failed || []).map(item =>
+            `${(item.groups || []).join(', ')} (Chat ID: ${item.chat_id || 'N/A'}) | Wallets: ${(item.wallets || []).join(', ')} | FAILED: ${item.reason || 'Failed'}`
+        );
+        const skippedLines = (data.skipped || []).map(item =>
+            `${item.telegram_group || item.group || 'Unknown group'} (Chat ID: ${item.chat_id || 'N/A'}) | ${item.wallet || 'Unknown wallet'} | SKIPPED: ${item.reason || 'Skipped'}`
+        );
+
+        alertBox.className = data.failed_count ? 'alert warning' : 'alert success';
+        alertBox.textContent =
+            `Completed. Wallets detected: ${data.wallet_count}. ` +
+            `Telegram groups sent: ${data.sent_count}. Failed: ${data.failed_count}.`;
+        resultsBox.textContent =
+            (sentLines.length ? 'Sent:\\n' + sentLines.join('\\n') : '') +
+            (failedLines.length ? '\\nFailed:\\n' + failedLines.join('\\n') : '');
+        status.textContent = 'Sending finished.';
+    } catch (error) {
+        alertBox.className = 'alert error';
+        alertBox.textContent = error.message || 'Could not send messages.';
+        status.textContent = 'Sending stopped.';
+    } finally {
+        button.disabled = false;
+    }
+});
+
+$('sendWalletBtn').addEventListener('click', sendWalletAlerts);
+$('refreshTrackerBtn').addEventListener('click', loadTracker);
+$('dueFilterBtn').addEventListener('click', showDueFollowups);
+
+$('trackerSearch').addEventListener('input', filterTracker);
+$('groupSearch').addEventListener('input', renderGroups);
+
+$('selectAllBtn').addEventListener('click', () => {
+    selectAllGroups(true);
+});
+
+$('clearGroupsBtn').addEventListener('click', () => {
+    selectAllGroups(false);
+});
+
+$('broadcastBtn').addEventListener('click', sendBroadcast);
+
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+async function initialize() {
+    await Promise.allSettled([
+        checkHealth(),
+        loadGroups(),
+        loadTracker(),
+        loadWalletSendReports()
+    ]);
+}
+
+initialize();
+
+/* Refresh server health every 30 seconds. */
+setInterval(checkHealth, 30000);
+
+/* Refresh tracker every 15 seconds. */
+setInterval(loadTracker, 15000);
+
+</script>
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,2432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzM5NzhlNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE4YTZhNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTE0IDE4aDhsNyAyMyA3LTIzaDdsNyAyMyA3LTIzaDhMNTMgNDhoLThsLTctMjEtNyAyMWgtOHoiIGZpbGw9IndoaXRlIi8+PC9zdmc+">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f1d">
+<title>Unknown Cash In | Management Dashboard</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #080f1d;
+    --surface: #101b2d;
+    --surface2: #15243a;
+    --surface3: #1b2c45;
+    --border: #263951;
+    --text: #edf3fc;
+    --muted: #91a2b9;
+    --primary: #5b8cff;
+    --primary-hover: #4778ed;
+    --green: #25c58b;
+    --red: #ff647c;
+    --orange: #ffb454;
+    --cyan: #46c9e9;
+    --shadow: 0 12px 35px rgba(0,0,0,.2);
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 10% 0%, rgba(60,110,190,.12), transparent 32%),
+        var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    font-size: 14px;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+a {
+    color: var(--primary);
+}
+
+.app {
+    max-width: 1700px;
+    margin: auto;
+    padding: 24px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: white;
+    background: linear-gradient(135deg,#3478f6,#6c57e9);
+    box-shadow: 0 8px 22px rgba(67,110,235,.25);
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: -.5px;
+}
+
+.brand p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 9px 12px;
+    border-radius: 30px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+.dot.online {
+    background: var(--green);
+    box-shadow: 0 0 10px rgba(37,197,139,.4);
+}
+
+.dot.offline {
+    background: var(--red);
+}
+
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+.stats {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    margin-bottom: 18px;
+}
+
+.card {
+    background: linear-gradient(145deg,rgba(20,34,54,.98),rgba(14,25,42,.98));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.stat-card {
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    right: -25px;
+    top: -30px;
+    border-radius: 50%;
+    background: var(--glow,rgba(91,140,255,.10));
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat-value {
+    margin-top: 12px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    overflow-wrap: anywhere;
+}
+
+.stat-sub {
+    margin-top: 7px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.stat-blue { --glow: rgba(91,140,255,.15); }
+.stat-green { --glow: rgba(37,197,139,.13); }
+.stat-orange { --glow: rgba(255,180,84,.13); }
+.stat-cyan { --glow: rgba(70,201,233,.13); }
+
+.main-grid {
+    grid-template-columns: minmax(300px, .85fr) minmax(0, 1.65fr);
+    align-items: start;
+    margin-bottom: 18px;
+}
+
+.panel {
+    padding: 19px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+    flex-wrap: wrap;
+}
+
+.panel-title {
+    font-size: 15px;
+    font-weight: 750;
+    margin: 0;
+}
+
+.panel-description {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.upload-zone {
+    border: 1px dashed #456080;
+    background: rgba(91,140,255,.045);
+    padding: 23px 14px;
+    border-radius: 12px;
+    text-align: center;
+    transition: .2s;
+}
+
+.upload-zone.dragover {
+    border-color: var(--primary);
+    background: rgba(91,140,255,.12);
+}
+
+.upload-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.upload-zone strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.upload-zone small {
+    color: var(--muted);
+}
+
+.file-input {
+    display: none;
+}
+
+.file-name {
+    margin-top: 10px;
+    color: var(--cyan);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.upload-actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.input-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.input, select {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #0c1728;
+    color: var(--text);
+    border-radius: 9px;
+    padding: 10px 12px;
+    outline: none;
+    min-width: 0;
+}
+
+.input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(91,140,255,.12);
+}
+
+.btn {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 12px;
+    transition: .18s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-secondary {
+    background: var(--surface3);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background: #253a58;
+}
+
+.btn-success {
+    background: rgba(37,197,139,.14);
+    color: #56e2ad;
+    border-color: rgba(37,197,139,.25);
+}
+
+.btn-danger {
+    background: rgba(255,100,124,.12);
+    color: #ff8294;
+    border-color: rgba(255,100,124,.25);
+}
+
+.btn-warning {
+    background: rgba(255,180,84,.12);
+    color: #ffc47b;
+    border-color: rgba(255,180,84,.25);
+}
+
+.btn-small {
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.shop-toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.shop-list {
+    max-height: 310px;
+    overflow-y: auto;
+    display: grid;
+    gap: 7px;
+    padding-right: 3px;
+}
+
+.shop-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 11px;
+    background: #0c1728;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.shop-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.shop-left input {
+    accent-color: var(--primary);
+    width: 15px;
+    height: 15px;
+}
+
+.shop-name {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.shop-count {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.unmapped {
+    color: var(--orange);
+}
+
+.status-line {
+    margin-top: 12px;
+    padding: 11px;
+    background: #0c1728;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.table-panel {
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    background: #0c1728;
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(38,57,81,.65);
+    font-size: 12px;
+}
+
+tbody tr:hover {
+    background: rgba(91,140,255,.045);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.positive {
+    color: var(--green);
+    font-weight: 800;
+}
+
+.negative {
+    color: var(--red);
+    font-weight: 800;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.table-controls {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.table-controls .input,
+.table-controls select {
+    width: auto;
+    min-width: 150px;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px 15px;
+}
+
+.badge {
+    display: inline-flex;
+    padding: 5px 8px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    border: 1px solid transparent;
+}
+
+.badge-pending {
+    background: rgba(255,180,84,.1);
+    color: #ffc47b;
+    border-color: rgba(255,180,84,.2);
+}
+
+.badge-answered, .badge-sent {
+    background: rgba(37,197,139,.1);
+    color: #56e2ad;
+    border-color: rgba(37,197,139,.2);
+}
+
+.badge-failed {
+    background: rgba(255,100,124,.1);
+    color: #ff8294;
+    border-color: rgba(255,100,124,.2);
+}
+
+.badge-sending {
+    background: rgba(91,140,255,.1);
+    color: #8eb0ff;
+    border-color: rgba(91,140,255,.2);
+}
+
+.history-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.toast-container {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    display: grid;
+    gap: 9px;
+    width: min(390px,calc(100vw - 40px));
+}
+
+.toast {
+    padding: 13px 15px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: #15243a;
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    line-height: 1.5;
+    animation: slideIn .2s ease;
+    overflow-wrap: anywhere;
+}
+
+.toast.success { border-left: 4px solid var(--green); }
+.toast.error { border-left: 4px solid var(--red); }
+.toast.info { border-left: 4px solid var(--primary); }
+
+@keyframes slideIn {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.loading {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.progress-wrap {
+    display: none;
+    margin-top: 13px;
+}
+
+.progress-track {
+    height: 6px;
+    background: #0a1423;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#4d83ff,#25c58b);
+    transition: width .25s;
+}
+
+.progress-text {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.footer {
+    text-align: center;
+    color: #63758e;
+    font-size: 10px;
+    padding: 18px 0 5px;
+}
+
+@media(max-width:1050px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:760px) {
+    .app {
+        padding: 14px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .top-actions {
+        width: 100%;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .table-controls {
+        width: 100%;
+    }
+
+    .table-controls .input,
+    .table-controls select {
+        flex: 1;
+        min-width: 110px;
+    }
+}
+
+@media(max-width:420px) {
+    .stats {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-value {
+        font-size: 19px;
+    }
+
+    .brand h1 {
+        font-size: 18px;
+    }
+}
+</style>
+<style>
+/* Shared Wallet Management navigation + theme layer */
+#wms-global-nav{position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;margin:0 0 18px;background:linear-gradient(100deg,#18264a,#3d4db5 58%,#1b9aa9);color:#fff;box-shadow:0 8px 28px #14264a2b;font:600 13px/1.3 Inter,system-ui,sans-serif}
+#wms-global-nav .wms-brand{font-weight:850;letter-spacing:.2px;white-space:nowrap}#wms-global-nav .wms-links{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#wms-global-nav a{color:#fff;text-decoration:none;padding:8px 11px;border-radius:9px;background:#ffffff15}#wms-global-nav a:hover,#wms-global-nav a[aria-current=page]{background:#ffffff30}#wms-global-nav button{border:1px solid #ffffff55;background:#ffffff18;color:#fff;padding:8px 11px;border-radius:9px;cursor:pointer;font:inherit}
+body.wms-light{background:#f3f6fc!important;color:#172238!important;color-scheme:light!important}body.wms-light .card,body.wms-light .panel,body.wms-light .stat-card,body.wms-light .status-line,body.wms-light .shop-item{background:#fff!important;color:#172238!important;border-color:#e0e7f2!important}body.wms-light input,body.wms-light select,body.wms-light textarea{background:#fff!important;color:#172238!important;border-color:#d6dfed!important}body.wms-light th{background:#edf2fb!important;color:#586782!important}body.wms-light td{border-color:#e7edf6!important}body.wms-light .muted,body.wms-light .panel-description,body.wms-light .stat-label,body.wms-light .stat-sub{color:#71809a!important}body.wms-light .upload-zone{background:#f5f8ff!important}body.wms-light .toast{background:#fff!important;color:#172238!important}
+@media(max-width:650px){#wms-global-nav{padding:9px 10px;align-items:flex-start;flex-direction:column}#wms-global-nav .wms-links{gap:5px}#wms-global-nav a,#wms-global-nav button{font-size:11px;padding:7px 8px}}
+</style><style>
+
+/* WMS additive theme corrections: preserve each module's original layout and dark theme. */
+body.wms-light{background:#f3f6fc!important;color:#172238!important;color-scheme:light!important}
+body.wms-light .container,body.wms-light .app,body.wms-light #appShell,body.wms-light main{color:#172238}
+body.wms-light .panel,body.wms-light .card,body.wms-light .metric-card,body.wms-light .metric,
+body.wms-light .stat,body.wms-light .stat-card,body.wms-light .status-line,body.wms-light .login-card,
+body.wms-light .delivery-card,body.wms-light .shop-item,body.wms-light .modal-content,
+body.wms-light .modal-card,body.wms-light .table-wrap,body.wms-light .section-card{
+ background:#fff!important;color:#172238!important;border-color:#dfe6f1!important;
+}
+body.wms-light h1,body.wms-light h2,body.wms-light h3,body.wms-light h4,
+body.wms-light strong,body.wms-light b,body.wms-light label,body.wms-light td,
+body.wms-light .brand-copy,body.wms-light .metric-value,body.wms-light .stat-value{color:#172238}
+body.wms-light p,body.wms-light small,body.wms-light .muted,body.wms-light .mut,
+body.wms-light .subtitle,body.wms-light .panel-description,body.wms-light .stat-label,
+body.wms-light .stat-sub,body.wms-light .metric-label,body.wms-light .metric-note{color:#66758d!important}
+body.wms-light input,body.wms-light select,body.wms-light textarea{
+ background:#fff!important;color:#172238!important;border-color:#cfd9e8!important;
+}
+body.wms-light input::placeholder,body.wms-light textarea::placeholder{color:#8996aa!important}
+/* Explicitly theme the editable Telegram message box; avoid the old white inline fallback in dark mode. */
+#unknownMessageTemplate{background:#111827!important;color:#f3f4f6!important;border:1px solid #526078!important;box-shadow:none!important;caret-color:#f3f4f6}
+#unknownMessageTemplate::placeholder{color:#9ca3af!important}
+body.wms-light #unknownMessageTemplate{background:#fff!important;color:#172238!important;border-color:#cfd9e8!important;caret-color:#172238}
+body.wms-light #unknownMessageTemplate::placeholder{color:#8996aa!important}
+body.wms-light table{color:#172238!important}
+body.wms-light th{background:#edf2f9!important;color:#52627a!important}
+body.wms-light td{background:transparent!important;border-color:#e5ebf3!important}
+body.wms-light .upload-zone,body.wms-light .drop-zone{background:#f5f8fd!important;color:#334155!important;border-color:#cbd7e8!important}
+body.wms-light .toast,body.wms-light .dropdown-menu,body.wms-light .popover{background:#fff!important;color:#172238!important;border-color:#dfe6f1!important}
+body.wms-light .modal,body.wms-light .modal-backdrop{color:#172238}
+body.wms-light a:not(#wms-global-nav a){color:#4258bd}
+body.wms-light button:not(#wms-global-nav button){color:inherit}
+#wms-global-nav{background:linear-gradient(100deg,#18264a,#3d4db5 58%,#1b9aa9)!important;color:#fff!important}
+#wms-global-nav *{color:#fff}
+.wms-section-toggle{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px auto;padding:6px 10px;border:1px solid #8795b3;border-radius:8px;background:transparent;color:inherit;font:600 11px/1.2 system-ui,sans-serif;cursor:pointer}
+.wms-section-toggle:hover{background:#64748b18}
+[data-wms-collapsed="true"] > :not(.wms-section-toggle):not(.wms-keep-visible){display:none!important}
+[data-wms-collapsed="true"]{min-height:0!important}
+
+</style></head>
+
+<body>
+<script>(function(){const path=location.pathname;const links=[['/','⌂ Home'],['/settlement/','▤ Settlement'],['/wallet-reopen/','◈ Wallet Reopen'],['/unknown-cash-in/','⇄ Unknown Cash In']];const nav=document.createElement('div');nav.id='wms-global-nav';nav.innerHTML='<div class="wms-brand">✦ WALLET MANAGEMENT</div><div class="wms-links">'+links.map(([href,label])=>'<a href="'+href+'" '+(href!=='/'&&path.startsWith(href)?'aria-current="page"':'')+'>'+label+'</a>').join('')+'<button type="button" id="wmsThemeToggle">☾ Theme</button></div>';document.body.insertBefore(nav,document.body.firstChild);const key='wms-theme';if(localStorage.getItem(key)==='light')document.body.classList.add('wms-light');const b=document.getElementById('wmsThemeToggle');function paint(){b.textContent=document.body.classList.contains('wms-light')?'☾ Dark theme':'☀ Light theme'}paint();b.addEventListener('click',()=>{document.body.classList.toggle('wms-light');localStorage.setItem(key,document.body.classList.contains('wms-light')?'light':'dark');paint()})})();</script>
+
+
+<div class="app">
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">UC</div>
+
+            <div>
+                <h1>Unknown Cash In</h1>
+                <p>Wallet discrepancy monitoring dashboard</p>
+            </div>
+
+        </div>
+
+        <div class="top-actions">
+
+            <div class="status-pill">
+                <span class="dot" id="telegramDot"></span>
+                <span id="telegramStatus">Checking Telegram...</span>
+            </div>
+
+            <div class="status-pill">
+                <span class="dot" id="listenerDot"></span>
+                <span id="listenerStatus">Checking listener...</span>
+            </div>
+
+            <button class="btn btn-secondary" onclick="refreshAll()">
+                ↻ Refresh
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- STATISTICS -->
+
+    <section class="grid stats">
+
+        <div class="card stat-card stat-blue">
+            <div class="stat-label">TOTAL ACCOUNTS</div>
+            <div class="stat-value" id="statAccounts">0</div>
+            <div class="stat-sub">Positive discrepancies</div>
+        </div>
+
+        <div class="card stat-card stat-green">
+            <div class="stat-label">TOTAL SHOPS</div>
+            <div class="stat-value" id="statShops">0</div>
+            <div class="stat-sub">Detected shops</div>
+        </div>
+
+        <div class="card stat-card stat-orange">
+            <div class="stat-label">TOTAL DISCREPANCY</div>
+            <div class="stat-value" id="statDiscrepancy">0.00</div>
+            <div class="stat-sub">Outstanding amount</div>
+        </div>
+
+        <div class="card stat-card stat-cyan">
+            <div class="stat-label">UNMAPPED SHOPS</div>
+            <div class="stat-value" id="statUnmapped">0</div>
+            <div class="stat-sub">Missing Telegram group IDs</div>
+        </div>
+
+    </section>
+
+
+    <!-- IMPORT AND TELEGRAM -->
+
+    <section class="grid main-grid">
+
+        <!-- IMPORT -->
+
+        <div class="card panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2 class="panel-title">Import Excel Report</h2>
+                    <div class="panel-description">
+                        Upload your account balance report
+                    </div>
+                </div>
+
+                <span class="badge badge-sending">EXCEL</span>
+
+            </div>
+
+            <div class="upload-zone" id="dropZone">
+
+                <div class="upload-icon">📊</div>
+
+                <strong>Drop Excel file here</strong>
+
+                <small>or click below to select a file</small>
+
+                <div style="margin-top:15px">
+                    <button class="btn btn-secondary"
+                            onclick="document.getElementById('excelFile').click()">
+                        Choose Excel File
+                    </button>
+                </div>
+
+                <input
+                    type="file"
+                    id="excelFile"
+                    class="file-input"
+                    accept=".xlsx,.xlsm"
+                >
+
+                <div class="file-name" id="excelFileName">
+                    No Excel file selected
+                </div>
+
+            </div>
+
+            <div class="upload-actions">
+
+                <div class="input-group">
+
+                    <label>ACCOUNT IMAGES (OPTIONAL)</label>
+
+                    <input
+                        type="file"
+                        id="imageFiles"
+                        class="input"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        multiple
+                    >
+
+                    <small class="muted">
+                        Image filenames should match account numbers.
+                        Maximum 10 MB per image.
+                    </small>
+
+                </div>
+
+                <button
+                    class="btn btn-primary btn-block"
+                    id="importButton"
+                    onclick="importExcel()"
+                >
+                    ⬆ Import Excel Report
+                </button>
+
+            </div>
+
+            <div class="progress-wrap" id="importProgress">
+                <div class="progress-track">
+                    <div class="progress-bar" id="importProgressBar"></div>
+                </div>
+                <div class="progress-text" id="importProgressText">
+                    Uploading...
+                </div>
+            </div>
+
+            <div class="status-line" id="importInfo">
+                Import an Excel file to view the account discrepancies.
+            </div>
+
+        </div>
+
+
+        <!-- TELEGRAM SHOP SELECTION -->
+
+        <div class="card panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2 class="panel-title">Telegram Report Distribution</h2>
+                    <div class="panel-description">
+                        Select shops and send their reports
+                    </div>
+                </div>
+
+                <span class="badge badge-pending" id="shopCountBadge">
+                    0 SHOPS
+                </span>
+
+            </div>
+
+            <div class="shop-toolbar">
+
+                <button class="btn btn-secondary btn-small"
+                        onclick="selectAllShops(true)">
+                    Select All
+                </button>
+
+                <button class="btn btn-secondary btn-small"
+                        onclick="selectAllShops(false)">
+                    Deselect All
+                </button>
+
+                <button class="btn btn-secondary btn-small"
+                        onclick="selectMappedShops()">
+                    Select Mapped
+                </button>
+
+            </div>
+
+            <div style="margin:16px 0">
+                <label for="unknownMessageTemplate" style="display:block;font-weight:700;margin-bottom:8px">
+                    Telegram Message Format (editable before sending)
+                </label>
+                <textarea id="unknownMessageTemplate" rows="7" maxlength="3000"
+                    style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--border,#64748b);border-radius:10px;background:var(--input-bg,#fff);color:inherit"
+                    placeholder="Enter the message format..."> <b>UNKNOWN CASH IN REPORT</b>
+
+Hi Team,
+
+The accounts listed below have unknown cash-in balances that need to be settled. Failure to settle the outstanding amounts may result in the closure of your DP account.
+
+<b>SHOP: {shop}</b></textarea>
+                <div class="panel-description" style="margin-top:6px">
+                    Available placeholders: {shop} = shop name, {total} = total discrepancy. Account details and amounts are appended automatically. Your edited message is saved automatically in this browser.
+                </div>
+            </div>
+
+            <div class="shop-list" id="shopList">
+                <div class="empty">
+                    Import an Excel report to see shops.
+                </div>
+            </div>
+
+            <div class="upload-actions">
+
+                <button
+                    class="btn btn-success btn-block"
+                    id="sendSelectedButton"
+                    onclick="sendSelectedReports()"
+                >
+                    ✈ Send Selected Reports
+                </button>
+
+                <button
+                    class="btn btn-primary btn-block"
+                    id="sendAllButton"
+                    onclick="sendAllReports()"
+                >
+                    ⇧ Send All Reports
+                </button>
+
+            </div>
+
+            <div class="progress-wrap" id="sendProgress">
+                <div class="progress-track">
+                    <div class="progress-bar" id="sendProgressBar"></div>
+                </div>
+                <div class="progress-text" id="sendProgressText">
+                    Sending reports...
+                </div>
+            </div>
+
+            <div class="status-line" id="telegramInfo">
+                Checking Telegram configuration...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ACCOUNT TABLE -->
+
+    <section class="card table-panel">
+
+        <div class="panel panel-header">
+
+            <div>
+                <h2 class="panel-title">Account Discrepancy Details</h2>
+                <div class="panel-description" id="accountTableInfo">
+                    All imported account records
+                </div>
+            </div>
+
+            <div class="table-controls">
+
+                <input
+                    class="input"
+                    id="accountSearch"
+                    placeholder="Search account..."
+                    oninput="renderAccounts()"
+                >
+
+                <select id="shopFilter" onchange="renderAccounts()">
+                    <option value="">All Shops</option>
+                </select>
+
+                <select id="accountSort" onchange="renderAccounts()">
+                    <option value="account">Account A-Z</option>
+                    <option value="discrepancy_desc">Highest discrepancy</option>
+                    <option value="discrepancy_asc">Lowest discrepancy</option>
+                    <option value="shop">Shop A-Z</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Shop</th>
+                        <th>Account</th>
+                        <th>R. Balance</th>
+                        <th>A. Balance</th>
+                        <th>Discrepancy</th>
+                    </tr>
+                </thead>
+
+                <tbody id="accountTableBody">
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No account records available.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- REMINDER TRACKING -->
+
+    <section class="card table-panel">
+
+        <div class="panel panel-header">
+
+            <div>
+                <h2 class="panel-title">Reminder & Reply Tracking</h2>
+                <div class="panel-description">
+                    Telegram report reminders and team replies
+                </div>
+            </div>
+
+            <button class="btn btn-secondary btn-small"
+                    onclick="loadReminders()">
+                ↻ Refresh
+            </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Shop</th>
+                        <th>Report Sent</th>
+                        <th>Reminder Due</th>
+                        <th>Reminder Sent</th>
+                        <th>Team Reply</th>
+                        <th>Status</th>
+                        <th>Error</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reminderTableBody">
+                    <tr>
+                        <td colspan="7" class="empty">
+                            Loading reminders...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTORY -->
+
+    <section class="card table-panel">
+
+        <div class="panel panel-header">
+
+            <div>
+                <h2 class="panel-title">Report History</h2>
+                <div class="panel-description">
+                    Previously imported Excel reports
+                </div>
+            </div>
+
+            <button class="btn btn-secondary btn-small"
+                    onclick="loadHistory()">
+                ↻ Refresh History
+            </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Filename</th>
+                        <th>Accounts</th>
+                        <th>Total Discrepancy</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTableBody">
+                    <tr>
+                        <td colspan="5" class="empty">
+                            Loading report history...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <div class="footer">
+        Unknown Cash In Management Dashboard · Automatic Telegram Reminder Monitoring
+    </div>
+
+</div>
+
+
+<div class="toast-container" id="toastContainer"></div>
+
+
+<script>
+"use strict";
+
+/* =========================================================
+   APPLICATION STATE
+========================================================= */
+
+let currentBatch = null;
+let allRecords = [];
+let shopGroups = {};
+let unmappedShops = [];
+let configuredShops = [];
+// Keep group selection explicit; rendering must never auto-select every mapped group.
+const selectedShopNames = new Set();
+let isSending = false;
+let isImporting = false;
+
+const $ = id => document.getElementById(id);
+
+
+/* =========================================================
+   GENERAL HELPERS
+========================================================= */
+
+function escapeHtml(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+
+function formatMoney(value) {
+
+    const number = Number(value || 0);
+
+    return number.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+
+function formatDate(value) {
+
+    if (!value) return "—";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return escapeHtml(value);
+    }
+
+    return date.toLocaleString();
+}
+
+
+function showToast(message, type = "info") {
+
+    const container = $("toastContainer");
+    const toast = document.createElement("div");
+
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 5500);
+}
+
+
+async function api(url, options = {}) {
+
+    const response = await fetch("/unknown-cash-in" + url, {
+        ...options,
+        headers: {
+            ...(options.headers || {})
+        }
+    });
+
+    let data;
+
+    try {
+        data = await response.json();
+
+    } catch {
+        throw new Error(
+            `Server returned an invalid response (${response.status}).`
+        );
+    }
+
+    if (!response.ok) {
+
+        let detail = data.detail || data.message || "Request failed";
+
+        if (typeof detail !== "string") {
+            detail = JSON.stringify(detail);
+        }
+
+        throw new Error(detail);
+    }
+
+    return data;
+}
+
+
+function setButtonLoading(buttonId, loading, text) {
+
+    const button = $(buttonId);
+
+    if (!button) return;
+
+    button.disabled = loading;
+
+    if (loading) {
+
+        button.dataset.originalText = button.innerHTML;
+
+        button.innerHTML =
+            `<span class="loading"></span> ${escapeHtml(text || "Please wait...")}`;
+
+    } else {
+
+        button.innerHTML =
+            button.dataset.originalText || button.innerHTML;
+    }
+}
+
+
+function setProgress(prefix, percentage, message) {
+
+    const wrap = $(`${prefix}Progress`);
+
+    if (!wrap) return;
+
+    wrap.style.display = "block";
+
+    $(`${prefix}ProgressBar`).style.width =
+        `${Math.max(0, Math.min(100, percentage))}%`;
+
+    $(`${prefix}ProgressText`).textContent = message;
+}
+
+
+function hideProgress(prefix) {
+
+    const wrap = $(`${prefix}Progress`);
+
+    if (wrap) {
+        wrap.style.display = "none";
+    }
+}
+
+
+function badgeForStatus(status) {
+
+    const value = String(status || "pending").toLowerCase();
+
+    const labels = {
+        pending: "PENDING",
+        sending: "SENDING",
+        reminded: "REMINDER SENT",
+        answered: "ANSWERED",
+        failed: "FAILED"
+    };
+
+    const classes = {
+        pending: "badge-pending",
+        sending: "badge-sending",
+        reminded: "badge-pending",
+        answered: "badge-answered",
+        failed: "badge-failed"
+    };
+
+    return `
+        <span class="badge ${classes[value] || "badge-pending"}">
+            ${labels[value] || escapeHtml(value.toUpperCase())}
+        </span>
+    `;
+}
+
+
+/* =========================================================
+   TELEGRAM STATUS
+========================================================= */
+
+async function loadStatus() {
+
+    try {
+
+        const data = await api("/api/status");
+
+        configuredShops = data.configured_shops || [];
+
+        if (data.telegram_configured) {
+
+            $("telegramDot").className = "dot online";
+            $("telegramStatus").textContent = "Telegram Configured";
+
+        } else {
+
+            $("telegramDot").className = "dot offline";
+            $("telegramStatus").textContent = "Telegram Not Configured";
+        }
+
+        if (data.listener_running) {
+
+            $("listenerDot").className = "dot online";
+            $("listenerStatus").textContent = "Reply Listener Active";
+
+        } else {
+
+            $("listenerDot").className = "dot offline";
+            $("listenerStatus").textContent = "Listener Inactive";
+        }
+
+        $("telegramInfo").innerHTML = `
+            <strong>Telegram:</strong>
+            ${data.telegram_configured ? "Configured" : "Not configured"}
+            <br>
+            <strong>Reply listener:</strong>
+            ${escapeHtml(data.listener_message || "Unknown")}
+            <br>
+            <strong>Reminder interval:</strong>
+            ${escapeHtml(data.reminder_minutes)} minutes
+            <br>
+            <strong>Maximum reminders:</strong>
+            ${escapeHtml(data.max_reminders)}
+            <br>
+            <strong>Configured groups:</strong>
+            ${configuredShops.length}
+        `;
+
+        renderShopList();
+
+    } catch (error) {
+
+        $("telegramDot").className = "dot offline";
+        $("telegramStatus").textContent = "Server Unavailable";
+
+        $("telegramInfo").textContent = error.message;
+    }
+}
+
+
+/* =========================================================
+   FILE SELECTION
+========================================================= */
+
+$("excelFile").addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    $("excelFileName").textContent =
+        file ? file.name : "No Excel file selected";
+});
+
+
+const dropZone = $("dropZone");
+
+dropZone.addEventListener("dragover", event => {
+
+    event.preventDefault();
+    dropZone.classList.add("dragover");
+});
+
+
+dropZone.addEventListener("dragleave", () => {
+
+    dropZone.classList.remove("dragover");
+});
+
+
+dropZone.addEventListener("drop", event => {
+
+    event.preventDefault();
+    dropZone.classList.remove("dragover");
+
+    const file = event.dataTransfer.files[0];
+
+    if (!file) return;
+
+    if (!/\.(xlsx|xlsm)$/i.test(file.name)) {
+
+        showToast(
+            "Please select a valid .xlsx or .xlsm Excel file.",
+            "error"
+        );
+
+        return;
+    }
+
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+
+    $("excelFile").files = transfer.files;
+    $("excelFileName").textContent = file.name;
+});
+
+
+/* =========================================================
+   IMPORT EXCEL
+========================================================= */
+
+async function importExcel() {
+
+    if (isImporting) return;
+
+    const file = $("excelFile").files[0];
+
+    if (!file) {
+
+        showToast("Please select an Excel file first.", "error");
+        return;
+    }
+
+    if (!/\.(xlsx|xlsm)$/i.test(file.name)) {
+
+        showToast("Unsupported Excel file format.", "error");
+        return;
+    }
+
+    const images = Array.from(
+        $("imageFiles").files || []
+    );
+
+    isImporting = true;
+
+    setButtonLoading(
+        "importButton",
+        true,
+        "Importing Excel..."
+    );
+
+    setProgress("import", 20, "Uploading Excel file...");
+
+    const form = new FormData();
+
+    form.append("file", file);
+
+    for (const image of images) {
+        form.append("images", image);
+    }
+
+    try {
+
+        setProgress(
+            "import",
+            55,
+            "Processing accounts and balances..."
+        );
+
+        const data = await api("/api/import", {
+            method: "POST",
+            body: form
+        });
+
+        setProgress("import", 100, "Import completed.");
+
+        showToast(
+            `Import successful: ${data.total_accounts} accounts.`,
+            "success"
+        );
+
+        $("importInfo").innerHTML = `
+            <strong>Import completed</strong><br>
+            Filename: ${escapeHtml(data.filename)}<br>
+            Accounts: ${data.total_accounts}<br>
+            Total discrepancy: ${formatMoney(data.total_discrepancy)}<br>
+            Shops: ${(data.shops || []).length}<br>
+            Images saved: ${(data.saved_images || []).length}
+        `;
+
+        if (data.image_errors && data.image_errors.length) {
+
+            showToast(
+                `${data.image_errors.length} image(s) were not saved. Check the import details.`,
+                "info"
+            );
+
+            $("importInfo").innerHTML += `
+                <br><strong>Image warnings:</strong><br>
+                ${data.image_errors.map(escapeHtml).join("<br>")}
+            `;
+        }
+
+        $("excelFile").value = "";
+        $("imageFiles").value = "";
+        $("excelFileName").textContent = "No Excel file selected";
+
+        await loadBatch(data.batch_id);
+        await loadHistory();
+        await loadReminders();
+
+    } catch (error) {
+
+        showToast(error.message, "error");
+
+        $("importInfo").textContent =
+            "Import failed: " + error.message;
+
+    } finally {
+
+        isImporting = false;
+
+        setButtonLoading("importButton", false);
+        setTimeout(() => hideProgress("import"), 1500);
+    }
+}
+
+
+/* =========================================================
+   LOAD BATCH
+========================================================= */
+
+async function loadBatch(batchId) {
+
+    try {
+
+        const data = await api(
+            `/api/batch/${encodeURIComponent(batchId)}`
+        );
+
+        currentBatch = data.batch;
+        allRecords = data.records || [];
+        shopGroups = data.groups || {};
+        unmappedShops = data.unmapped_shops || [];
+
+        updateStatistics();
+        renderShopList();
+        renderShopFilter();
+        renderAccounts();
+
+        $("accountTableInfo").textContent =
+            `${allRecords.length} accounts · ${currentBatch.filename || "Report"}`;
+
+        showToast(
+            `Loaded report: ${currentBatch.filename}`,
+            "success"
+        );
+
+    } catch (error) {
+
+        showToast(error.message, "error");
+    }
+}
+
+
+/* =========================================================
+   LOAD LATEST
+========================================================= */
+
+async function loadLatest() {
+
+    try {
+
+        const data = await api("/api/latest");
+
+        if (!data.batch) {
+
+            currentBatch = null;
+            allRecords = [];
+            shopGroups = {};
+            unmappedShops = [];
+
+            updateStatistics();
+            renderShopList();
+            renderShopFilter();
+            renderAccounts();
+
+            $("accountTableInfo").textContent =
+                "No imported report available";
+
+            return;
+        }
+
+        currentBatch = data.batch;
+        allRecords = data.records || [];
+        shopGroups = data.groups || {};
+        unmappedShops = data.unmapped_shops || [];
+
+        updateStatistics();
+        renderShopList();
+        renderShopFilter();
+        renderAccounts();
+
+        $("accountTableInfo").textContent =
+            `${allRecords.length} accounts · ${currentBatch.filename || "Report"}`;
+
+    } catch (error) {
+
+        showToast(error.message, "error");
+    }
+}
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+function updateStatistics() {
+
+    const shops = Object.keys(shopGroups);
+
+    const total = allRecords.reduce(
+        (sum, record) => sum + Number(record.discrepancy || 0),
+        0
+    );
+
+    $("statAccounts").textContent =
+        allRecords.length.toLocaleString();
+
+    $("statShops").textContent =
+        shops.length.toLocaleString();
+
+    $("statDiscrepancy").textContent =
+        formatMoney(total);
+
+    $("statUnmapped").textContent =
+        unmappedShops.length.toLocaleString();
+}
+
+
+/* =========================================================
+   SHOP LIST
+========================================================= */
+
+function renderShopList() {
+
+    const container = $("shopList");
+
+    const shops = Object.keys(shopGroups).sort();
+
+    $("shopCountBadge").textContent =
+        `${shops.length} SHOPS`;
+
+    if (!shops.length) {
+
+        container.innerHTML = `
+            <div class="empty">
+                Import an Excel report to see shops.
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = shops.map(shop => {
+
+        const records = shopGroups[shop] || [];
+
+        const total = records.reduce(
+            (sum, record) => sum + Number(record.discrepancy || 0),
+            0
+        );
+
+        const mapped = configuredShops.includes(shop);
+        const unmapped = !mapped;
+
+        return `
+            <label class="shop-item">
+
+                <span class="shop-left">
+
+                    <input
+                        type="checkbox"
+                        class="shop-checkbox"
+                        value="${escapeHtml(shop)}"
+                        ${selectedShopNames.has(shop) ? "checked" : ""}
+                        ${unmapped ? "disabled" : ""}
+                        onchange="handleShopSelection(this)"
+                    >
+
+                    <span>
+                        <span class="shop-name ${unmapped ? "unmapped" : ""}">
+                            ${escapeHtml(shop)}
+                        </span>
+
+                        ${unmapped ? `
+                            <div class="muted" style="font-size:10px;margin-top:3px">
+                                Telegram group not configured
+                            </div>
+                        ` : ""}
+                    </span>
+
+                </span>
+
+                <span class="shop-count">
+                    ${records.length} accounts · ${formatMoney(total)}
+                </span>
+
+            </label>
+        `;
+
+    }).join("");
+}
+
+
+function handleShopSelection(input) {
+    if (!input || input.disabled) return;
+    if (input.checked) selectedShopNames.add(input.value);
+    else selectedShopNames.delete(input.value);
+}
+
+function selectAllShops(checked) {
+    document.querySelectorAll(".shop-checkbox").forEach(input => {
+        if (input.disabled) return;
+        input.checked = checked;
+        if (checked) selectedShopNames.add(input.value);
+        else selectedShopNames.delete(input.value);
+    });
+}
+
+function selectMappedShops() {
+    selectAllShops(true);
+}
+
+function getSelectedShops() {
+    // Return only groups that are still present and configured.
+    const available = new Set(configuredShops);
+    return Array.from(selectedShopNames).filter(shop => available.has(shop));
+}
+
+
+/* =========================================================
+   ACCOUNT FILTER
+========================================================= */
+
+function renderShopFilter() {
+
+    const select = $("shopFilter");
+    const oldValue = select.value;
+
+    const shops = Object.keys(shopGroups).sort();
+
+    select.innerHTML =
+        `<option value="">All Shops</option>` +
+        shops.map(shop => `
+            <option value="${escapeHtml(shop)}">
+                ${escapeHtml(shop)}
+            </option>
+        `).join("");
+
+    if (shops.includes(oldValue)) {
+        select.value = oldValue;
+    }
+}
+
+
+/* =========================================================
+   ACCOUNT TABLE
+========================================================= */
+
+function renderAccounts() {
+
+    const body = $("accountTableBody");
+
+    const search = $("accountSearch").value
+        .trim()
+        .toLowerCase();
+
+    const shop = $("shopFilter").value;
+
+    const sort = $("accountSort").value;
+
+    let records = allRecords.filter(record => {
+
+        const account = String(record.account || "").toLowerCase();
+        const recordShop = String(record.shop || "").toLowerCase();
+
+        const matchesSearch =
+            !search ||
+            account.includes(search) ||
+            recordShop.includes(search);
+
+        const matchesShop =
+            !shop || record.shop === shop;
+
+        return matchesSearch && matchesShop;
+    });
+
+    if (sort === "discrepancy_desc") {
+
+        records.sort(
+            (a, b) => Number(b.discrepancy) - Number(a.discrepancy)
+        );
+
+    } else if (sort === "discrepancy_asc") {
+
+        records.sort(
+            (a, b) => Number(a.discrepancy) - Number(b.discrepancy)
+        );
+
+    } else if (sort === "shop") {
+
+        records.sort(
+            (a, b) =>
+                String(a.shop).localeCompare(String(b.shop)) ||
+                String(a.account).localeCompare(String(b.account))
+        );
+
+    } else {
+
+        records.sort(
+            (a, b) =>
+                String(a.account).localeCompare(String(b.account))
+        );
+    }
+
+    if (!records.length) {
+
+        body.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    No matching account records.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    body.innerHTML = records.map((record, index) => {
+
+        const discrepancy = Number(record.discrepancy || 0);
+
+        return `
+            <tr>
+
+                <td class="muted">${index + 1}</td>
+
+                <td>
+                    <strong>${escapeHtml(record.shop)}</strong>
+                </td>
+
+                <td>${escapeHtml(record.account)}</td>
+
+                <td>${formatMoney(record.r_bal)}</td>
+
+                <td>${formatMoney(record.a_bal)}</td>
+
+                <td class="positive">
+                    +${formatMoney(discrepancy)}
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+}
+
+
+/* Save the editable Telegram message template between page visits. */
+const UNKNOWN_TEMPLATE_STORAGE_KEY = "unknownCashInMessageTemplate.v1";
+const unknownTemplateInput = $("unknownMessageTemplate");
+try {
+    const savedUnknownTemplate = localStorage.getItem(UNKNOWN_TEMPLATE_STORAGE_KEY);
+    if (savedUnknownTemplate !== null) unknownTemplateInput.value = savedUnknownTemplate;
+} catch (error) {
+    console.warn("Could not restore the saved message template:", error);
+}
+unknownTemplateInput.addEventListener("input", () => {
+    try { localStorage.setItem(UNKNOWN_TEMPLATE_STORAGE_KEY, unknownTemplateInput.value); }
+    catch (error) { console.warn("Could not save the message template:", error); }
+});
+
+/* =========================================================
+   SEND TELEGRAM REPORTS
+========================================================= */
+
+async function sendSelectedReports() {
+
+    const shops = getSelectedShops();
+
+    if (!shops.length) {
+
+        showToast(
+            "Please select at least one configured shop.",
+            "error"
+        );
+
+        return;
+    }
+
+    await sendReports(shops);
+}
+
+
+async function sendAllReports() {
+
+    const shops = Object.keys(shopGroups)
+        .filter(shop => configuredShops.includes(shop))
+        .sort();
+
+    if (!shops.length) {
+
+        showToast(
+            "No configured Telegram shops are available.",
+            "error"
+        );
+
+        return;
+    }
+
+    await sendReports(shops);
+}
+
+
+async function sendReports(shops) {
+
+    if (isSending) return;
+
+    if (!currentBatch) {
+
+        showToast("Please import or load a report first.", "error");
+        return;
+    }
+
+    if (!confirm(
+        `Send Unknown Cash In reports to ${shops.length} shop(s)?`
+    )) {
+        return;
+    }
+
+    isSending = true;
+
+    $("sendSelectedButton").disabled = true;
+    $("sendAllButton").disabled = true;
+
+    setProgress(
+        "send",
+        5,
+        "Starting Telegram report delivery..."
+    );
+
+    try {
+
+        const data = await api(
+            `/api/send/${encodeURIComponent(currentBatch.id)}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ shops, message_template: $("unknownMessageTemplate").value })
+            }
+        );
+
+        const sent = data.sent_shops || [];
+        const failed = data.failed_shops || [];
+        const partial = data.partial_shops || [];
+
+        setProgress(
+            "send",
+            100,
+            `Completed: ${sent.length} sent · ${partial.length} partial · ${failed.length} failed`
+        );
+
+        if (data.delivery_status === "sent") {
+
+            showToast(
+                `Successfully sent ${sent.length} shop report(s).`,
+                "success"
+            );
+
+        } else if (data.delivery_status === "partial") {
+
+            showToast(
+                `Delivery partially completed. Sent: ${sent.length}, partial: ${partial.length}, failed: ${failed.length}.`,
+                "info"
+            );
+
+        } else {
+
+            showToast(
+                "No reports were confirmed as sent. Check the errors.",
+                "error"
+            );
+        }
+
+        const errorDetails = (data.errors || [])
+            .map(item => {
+                const shop = item.shop || "Unknown shop";
+                const error = item.error || "Unknown error";
+                return `${shop}: ${error}`;
+            })
+            .join("\n");
+
+        const accountDetails = (data.account_results || []).map(item =>
+            `${String(item.status || "unknown").toUpperCase()} | Shop/group: ${item.shop || "Unknown"} | Account: ${item.account || "Unknown"} | Chat ID: ${item.chat_id || "NOT CONFIGURED"} | Message IDs: ${(item.message_ids || []).join(", ") || "N/A"}${item.reason ? " | Reason: " + item.reason : ""}`
+        ).join("\n");
+        const detailedResults = (data.results || []).map(item => {
+            const state = item.success ? "SENT" : (item.partial ? "PARTIAL" : "FAILED");
+            const detail = item.error || item.reason || "Delivered";
+            const chat = item.chat_id ? ` | Chat ID: ${item.chat_id}` : " | Chat ID: NOT CONFIGURED";
+            const ids = item.message_ids && item.message_ids.length ? ` | Telegram message IDs: ${item.message_ids.join(", ")}` : "";
+            const imageIssues = item.images_failed && item.images_failed.length ? ` | Image failures: ${item.images_failed.map(x => `${x.account}: ${x.error}`).join("; ")}` : "";
+            return `${state} | Shop/group: ${item.telegram_group || item.shop || "Unknown shop"}${chat}${ids} | ${detail}${imageIssues}`;
+        }).join("\\n");
+        $("telegramInfo").textContent =
+            `FILE: ${currentBatch.filename || currentBatch.file_name || "Imported Excel"}\\n` +
+            `DELIVERY REPORT\\n${data.message || "Delivery completed."}` +
+            (detailedResults ? `\\n\\n${detailedResults}` : "") +
+            (errorDetails ? `\\n\\nISSUES:\\n${errorDetails}` : "") +
+            `\\n\\nMESSAGE FORMAT USED:\\n${$("unknownMessageTemplate").value}`;
+
+        if (errorDetails) {
+
+            console.error("Telegram delivery errors:", data.errors);
+
+            showToast(
+                "Some delivery errors occurred. Open browser console for details.",
+                "info"
+            );
+        }
+
+        await loadReminders();
+        await loadStatus();
+
+    } catch (error) {
+
+        showToast(error.message, "error");
+
+        $("telegramInfo").textContent =
+            "Telegram delivery error: " + error.message;
+
+    } finally {
+
+        isSending = false;
+
+        $("sendSelectedButton").disabled = false;
+        $("sendAllButton").disabled = false;
+
+        setTimeout(() => hideProgress("send"), 3500);
+    }
+}
+
+
+/* =========================================================
+   REMINDER TRACKING
+========================================================= */
+
+async function loadReminders() {
+
+    const body = $("reminderTableBody");
+
+    try {
+
+        const data = await api("/api/reminders");
+
+        const reminders = data.reminders || [];
+
+        if (!reminders.length) {
+
+            body.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty">
+                        No reminder records available.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        body.innerHTML = reminders.map(item => {
+
+            return `
+                <tr>
+
+                    <td>
+                        <strong>${escapeHtml(item.shop)}</strong>
+                    </td>
+
+                    <td>${formatDate(item.sent_at)}</td>
+
+                    <td>${formatDate(item.reminder_due_at)}</td>
+
+                    <td>${formatDate(item.reminded_at)}</td>
+
+                    <td>${formatDate(item.answered_at)}</td>
+
+                    <td>${badgeForStatus(item.status)}</td>
+
+                    <td class="muted"
+                        title="${escapeHtml(item.last_error || "")}">
+                        ${escapeHtml(
+                            item.last_error
+                                ? String(item.last_error).slice(0, 55)
+                                : "—"
+                        )}
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        body.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty">
+                    Failed to load reminders: ${escapeHtml(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+
+/* =========================================================
+   REPORT HISTORY
+========================================================= */
+
+async function loadHistory() {
+
+    const body = $("historyTableBody");
+
+    try {
+
+        const data = await api("/api/history");
+
+        const history = data.history || [];
+
+        if (!history.length) {
+
+            body.innerHTML = `
+                <tr>
+                    <td colspan="5" class="empty">
+                        No report history available.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        body.innerHTML = history.map(batch => {
+
+            return `
+                <tr>
+
+                    <td>${formatDate(batch.created_at)}</td>
+
+                    <td>
+                        <strong>${escapeHtml(batch.filename)}</strong>
+                    </td>
+
+                    <td>${Number(batch.total_accounts || 0).toLocaleString()}</td>
+
+                    <td class="positive">
+                        ${formatMoney(batch.total_discrepancy)}
+                    </td>
+
+                    <td>
+                        <div class="history-actions">
+
+                            <button
+                                class="btn btn-secondary btn-small"
+                                onclick="loadBatch('${escapeHtml(batch.id)}')"
+                            >
+                                Load
+                            </button>
+
+                            <button
+                                class="btn btn-danger btn-small"
+                                onclick="deleteBatch('${escapeHtml(batch.id)}')"
+                            >
+                                Delete
+                            </button>
+
+                        </div>
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        body.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty">
+                    Failed to load history: ${escapeHtml(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+
+/* =========================================================
+   DELETE REPORT HISTORY
+========================================================= */
+
+async function deleteBatch(batchId) {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this report?\n\n" +
+        "The report, account records, and reminder tracking " +
+        "records will be deleted from the application database."
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        const data = await api(
+            `/api/history/${encodeURIComponent(batchId)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        showToast(
+            data.message || "Report deleted successfully.",
+            "success"
+        );
+
+        if (currentBatch && currentBatch.id === batchId) {
+
+            currentBatch = null;
+            allRecords = [];
+            shopGroups = {};
+            unmappedShops = [];
+
+            await loadLatest();
+        }
+
+        await loadHistory();
+        await loadReminders();
+
+    } catch (error) {
+
+        showToast(
+            "Delete failed: " + error.message,
+            "error"
+        );
+    }
+}
+
+
+/* =========================================================
+   REFRESH ALL
+========================================================= */
+
+async function refreshAll() {
+
+    await Promise.all([
+        loadStatus(),
+        loadLatest(),
+        loadReminders(),
+        loadHistory()
+    ]);
+
+    showToast(
+        "Dashboard refreshed.",
+        "success"
+    );
+}
+
+
+/* =========================================================
+   AUTOMATIC REFRESH
+========================================================= */
+
+let refreshInProgress = false;
+
+async function automaticRefresh() {
+
+    if (refreshInProgress || document.hidden) {
+        return;
+    }
+
+    refreshInProgress = true;
+
+    try {
+
+        await Promise.all([
+            loadStatus(),
+            loadReminders(),
+            loadHistory()
+        ]);
+
+    } finally {
+
+        refreshInProgress = false;
+    }
+}
+
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+async function initializeDashboard() {
+
+    await Promise.all([
+        loadStatus(),
+        loadLatest(),
+        loadReminders(),
+        loadHistory()
+    ]);
+
+    // Update status, reminders and history every 15 seconds.
+    setInterval(automaticRefresh, 15000);
+}
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeDashboard
+);
+
+</script>
+
+
+
+
+
+
+<script>
+(function(){
+ const path=location.pathname;
+ if(!path.includes('/unknown-cash-in/')) return;
+ // Only real content panels. Never target the page shell, header, navigation, login or whole-page wrappers.
+ const selector='.card.panel, section.card.table-panel';
+ document.querySelectorAll(selector).forEach(function(panel){
+   if(panel.dataset.wmsCollapsible==='1') return;
+   panel.dataset.wmsCollapsible='1';
+   const button=document.createElement('button');
+   button.type='button';
+   button.className='wms-section-toggle';
+   button.setAttribute('aria-expanded','true');
+   button.innerHTML='<span aria-hidden="true">▾</span> Hide section';
+   button.addEventListener('click',function(){
+     const collapsed=panel.dataset.wmsCollapsed!=='true';
+     panel.dataset.wmsCollapsed=collapsed?'true':'false';
+     button.setAttribute('aria-expanded',String(!collapsed));
+     button.innerHTML=collapsed?'<span aria-hidden="true">▸</span> Show section':'<span aria-hidden="true">▾</span> Hide section';
+   });
+   panel.insertBefore(button,panel.firstChild);
+ });
+})();
+</script>
+</body>
+</html>

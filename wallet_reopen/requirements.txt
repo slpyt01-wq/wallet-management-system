@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+openpyxl
+httpx
+python-dotenv
+python-multipart

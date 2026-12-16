@@ -1,0 +1,33 @@
+WALLET MANAGEMENT SYSTEM - RAILWAY DEPLOYMENT
+
+This package runs all three modules in ONE FastAPI service with ONE shared Telegram polling worker:
+- /settlement
+- /wallet-reopen
+- /unknown-cash-in
+
+Deploy the contents of this folder as the repository root. Railway start command is configured in railway.json.
+Attach one Railway Volume to this service at /data. The app migrates the included original databases and JSON group mappings to /data on first startup only; existing files in /data are never overwritten on later deployments. Uploaded files and account images are stored on the volume.
+
+Set these variables in Railway (use your own values; never commit .env):
+BOT_TOKEN=your Telegram bot token
+TELEGRAM_BOT_TOKEN=same Telegram bot token
+SESSION_SECRET=a long random secret
+AGENT_USERNAME=your agent login
+AGENT_PASSWORD=your agent password
+PERSONAL_USERNAME=your personal login
+PERSONAL_PASSWORD=your personal password
+COOKIE_SECURE=true
+
+Optional reminder variables can be copied from your existing private .env if needed:
+REMINDER_ENABLED
+REMINDER_DELAY_MINUTES
+REMINDER_TEXT
+UNKNOWN_CASH_IN_REMINDER_MINUTES
+UNKNOWN_CASH_IN_MAX_REMINDERS
+
+IMPORTANT:
+1. Do not upload .env or production secrets to GitHub.
+2. Keep the repository private because the initial data files include group/chat mappings and existing business records.
+3. The Telegram token and login credentials were present in the original uploaded .env. Rotate the Telegram bot token and production passwords/session secret before going live.
+4. This application uses a continuously running Telegram getUpdates poller. On Railway Free, continuous activity may consume the monthly usage credit and the service may stop when the credit is exhausted.
+5. Back up the /data volume regularly. The original included data is only copied when the destination file does not already exist.
